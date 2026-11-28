@@ -532,6 +532,17 @@ select:focus-visible,
 /* =========================================================================
    MODAL / DRAWER
    ========================================================================= */
+
+/*
+ * Guarantee the overlay is invisible when [hidden] is present.
+ * The [hidden] attribute sets display:none by default in browsers, but we
+ * add an explicit rule at high specificity so our display:flex below
+ * never overrides it.
+ */
+.modal-overlay[hidden] {
+  display: none !important;
+}
+
 .modal-overlay {
   position: fixed; inset: 0; z-index: 500;
   background: rgba(15,23,42,.55); backdrop-filter: blur(2px);
@@ -542,6 +553,7 @@ select:focus-visible,
   position: relative; width: 100%; max-width: 480px; height: 100vh;
   background: var(--color-white); overflow-y: auto;
   box-shadow: var(--shadow-lg);
+  /* animation only plays when the drawer actually opens */
   animation: slideIn .22s ease;
 }
 @keyframes slideIn {
@@ -628,6 +640,10 @@ select:focus-visible,
   font-size: .88rem; font-weight: 600; color: var(--color-teal-dark);
   padding: 8px 12px; background: var(--color-teal-soft);
   border-radius: var(--radius-sm);
+}
+/* Guarantee the preferred-confirm paragraph is hidden when [hidden] is set */
+.modal-preferred-confirm[hidden] {
+  display: none !important;
 }
 
 /* =========================================================================
