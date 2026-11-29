@@ -438,6 +438,94 @@
    * Bind interactive topic buttons, form validation, emergency CTA, and reset.
    */
   function initSupportEvents() {
+  // Safely bind all interactive events only if the elements exist
+  if (elements.emergencyHelpBtn) {
+    elements.emergencyHelpBtn.addEventListener('click', handleEmergencyAssistClick);
+  }
+
+  if (elements.topicButtons && elements.topicButtons.length) {
+    elements.topicButtons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        applySelectedTopic(button.dataset.topic, {
+          save: true,
+          validateField: true
+        });
+      });
+    });
+  }
+
+  if (elements.supportTopicSelect) {
+    elements.supportTopicSelect.addEventListener('change', function () {
+      applySelectedTopic(elements.supportTopicSelect.value, {
+        save: true,
+        validateField: true
+      });
+    });
+    elements.supportTopicSelect.addEventListener('blur', function () {
+      validateSingleField(elements.supportTopicSelect);
+    });
+  }
+
+  const textFields = [
+    elements.fullNameInput,
+    elements.emailInput,
+    elements.bookingIdInput,
+    elements.vehicleRegInput,
+    elements.currentLocationInput,
+    elements.issueInput
+  ];
+
+  textFields.forEach(function (field) {
+    if (!field) return;
+    field.addEventListener('input', function () {
+      if (field === elements.issueInput) {
+        updateIssueCharCount();
+      }
+      validateSingleField(field);
+    });
+    field.addEventListener('blur', function () {
+      validateSingleField(field);
+    });
+  });
+
+  if (elements.supportForm) {
+    elements.supportForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      const orderedFields = [
+        elements.fullNameInput,
+        elements.emailInput,
+        elements.bookingIdInput,
+        elements.supportTopicSelect,
+        elements.vehicleRegInput,
+        elements.currentLocationInput,
+        elements.issueInput
+      ];
+
+      let firstInvalidField = null;
+      orderedFields.forEach(function (field) {
+        const isValid = validateSingleField(field);
+        if (!isValid && !firstInvalidField) {
+          firstInvalidField = field;
+        }
+      });
+
+      if (firstInvalidField) {
+        firstInvalidField.focus();
+        return;
+      }
+
+      showConfirmationSummary();
+    });
+  }
+
+  if (elements.resetFormBtn) {
+    elements.resetFormBtn.addEventListener('click', function () {
+      resetSupportForm({ preserveTopic: true, focusFirst: true });
+    });
+  }
+}
+
     if (elements.emergencyHelpBtn) {
       elements.emergencyHelpBtn.addEventListener("click", handleEmergencyAssistClick);
     }
