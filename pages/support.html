@@ -3,165 +3,498 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Roadside safety guidance and emergency support options for RentRide customers.">
-  <title>Roadside Support | RentRide</title>
+  <meta name="description" content="RentRide Support & Help — Roadside assistance, customer support, and contact channels.">
+  <title>Support &amp; Help | RentRide</title>
+
+<!--SUPPORT-->
+  <!-- Google Fonts: Poppins for headings, Inter for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
-  <link rel="stylesheet" href="../css/responsive.css">
-  <link rel="stylesheet" href="../css/locations.css">
-  <script src="../js/service-pages.js" defer></script>
-  <script src="../js/main.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/support.css">
+  <script src="../js/support.js" defer></script>
 </head>
-<body class="service-info-page">
+<body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
+  <!-- Shared RentRide Header -->
   <header class="site-header">
     <div class="container header-inner">
       <a href="../index.html" class="brand-logo" aria-label="RentRide Home">
-        <span class="brand-wordmark">Rent<span class="brand-ride">Ride</span></span>
+        <svg class="brand-icon" viewBox="0 0 28 24" fill="none" aria-hidden="true">
+          <path d="M5 13.5L7.8 6.8C8.3 5.7 9.4 5 10.6 5H17.4C18.6 5 19.7 5.7 20.2 6.8L23 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M2.5 14.5C2.5 13.4 3.4 12.5 4.5 12.5H23.5C24.6 12.5 25.5 13.4 25.5 14.5V17.5C25.5 18.1 25.1 18.5 24.5 18.5H23V20C23 20.6 22.6 21 22 21H20.5C19.9 21 19.5 20.6 19.5 20V18.5H8.5V20C8.5 20.6 8.1 21 7.5 21H6C5.4 21 5 20.6 5 20V18.5H3.5C2.9 18.5 2.5 18.1 2.5 17.5V14.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="7" cy="15.5" r="1.2" fill="currentColor"/>
+          <circle cx="21" cy="15.5" r="1.2" fill="currentColor"/>
+        </svg>
+        <span class="brand-text">Rent<span class="brand-accent">Ride</span></span>
       </a>
-      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
-        <ul class="nav-list">
-          <li><a class="nav-link" href="../index.html">Home</a></li>
-          <li><a class="nav-link" href="fleet.html">Fleet</a></li>
-          <li><a class="nav-link" href="booking.html">Booking</a></li>
-          <li><a class="nav-link" href="addons.html">Add-ons</a></li>
-          <li class="nav-more-item">
-            <button type="button" class="nav-more-btn" id="moreNavBtn" aria-expanded="false" aria-haspopup="true" aria-controls="moreNavMenu">
-              <span>More</span>
-              <svg class="nav-chevron-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polyline points="6 9 12 15 18 9"/>
-              </svg>
-            </button>
-            <ul class="nav-dropdown-menu" id="moreNavMenu" hidden>
-              <li class="nav-dropdown-label" role="presentation">Tools &amp; Pages</li>
-              <li><a class="nav-dropdown-link" href="trip-planner.html">Trip Planner</a></li>
-              <li><a class="nav-dropdown-link" href="calculator.html">Fare &amp; Fuel Calculator</a></li>
-              <li class="nav-dropdown-divider" role="presentation"></li>
-              <li class="nav-dropdown-label" role="presentation">Explore RentRide</li>
-              <li><a class="nav-dropdown-link" href="deals.html">Deals &amp; Offers</a></li>
-              <li><a class="nav-dropdown-link" href="locations.html">Pickup Locations</a></li>
-              <li><a class="nav-dropdown-link" href="support.html" aria-current="page">Roadside Support</a></li>
-              <li><a class="nav-dropdown-link" href="saved-trips.html">Saved Trips</a></li>
-              <li><a class="nav-dropdown-link" href="faq.html">FAQ &amp; Policies</a></li>
-              <li><a class="nav-dropdown-link" href="safety.html">Safety &amp; Inspection</a></li>
-            </ul>
-          </li>
-        </ul>
-      </nav>
-      <div class="header-controls">
-        <a href="booking.html" class="btn-book-header">Book Now</a>
-        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-          <span class="nav-toggle-bar" aria-hidden="true"></span>
-        </button>
+
+      <button
+        type="button"
+        class="mobile-nav-toggle"
+        id="mobile-nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-navigation"
+        aria-label="Toggle navigation menu"
+      >
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 7H20M4 12H20M4 17H20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="nav-collapse" id="primary-navigation">
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <ul class="nav-list">
+            <li>
+              <a href="../index.html" class="nav-link">
+                <svg class="nav-home-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M3 9.5L10 3.5L17 9.5V16.5C17 17.1 16.6 17.5 16 17.5H12.5V12.5H7.5V17.5H4C3.4 17.5 3 17.1 3 16.5V9.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+                </svg>
+                <span>Home</span>
+              </a>
+            </li>
+            <li><a href="fleet.html" class="nav-link">Fleet</a></li>
+            <li><a href="booking.html" class="nav-link">Booking</a></li>
+            <li><a href="addons.html" class="nav-link">Add-ons</a></li>
+            <li class="nav-dropdown">
+              <button
+                type="button"
+                class="nav-link nav-dropdown-trigger is-active"
+                id="more-menu-button"
+                aria-expanded="false"
+                aria-haspopup="true"
+                aria-controls="more-menu-list"
+              >
+                <span>More</span>
+                <svg class="chevron-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <ul class="dropdown-menu" id="more-menu-list" aria-label="More pages">
+                <li class="dropdown-section-label" role="presentation">Help &amp; Policies</li>
+                <li><a href="faq.html" class="dropdown-link">FAQ</a></li>
+                <li><a href="safety.html" class="dropdown-link">Safety &amp; Policies</a></li>
+                <li><a href="support.html" class="dropdown-link is-current" aria-current="page">Support &amp; Help</a></li>
+
+                <li class="dropdown-section-label" role="presentation">Vehicles &amp; Booking</li>
+                <li><a href="vehicle-details.html" class="dropdown-link">Vehicle Details</a></li>
+                <li><a href="confirmation.html" class="dropdown-link">Confirmation</a></li>
+
+                <li class="dropdown-section-label" role="presentation">Account &amp; Offers</li>
+                <li><a href="saved-trips.html" class="dropdown-link">Saved Trips</a></li>
+                <li><a href="account.html" class="dropdown-link">Account</a></li>
+                <li><a href="deals.html" class="dropdown-link">Deals</a></li>
+
+                <li class="dropdown-section-label" role="presentation">Planning &amp; Tools</li>
+                <li><a href="trip-planner.html" class="dropdown-link">Trip Planner</a></li>
+                <li><a href="locations.html" class="dropdown-link">Locations</a></li>
+                <li><a href="calculator.html" class="dropdown-link">Calculator</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="header-actions">
+          <a href="saved-trips.html" class="icon-btn" aria-label="Saved trips">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 20.3C12 20.3 4 15.2 4 9.2C4 6.7 6 4.7 8.5 4.7C10 4.7 11.3 5.5 12 6.7C12.7 5.5 14 4.7 15.5 4.7C18 4.7 20 6.7 20 9.2C20 15.2 12 20.3 12 20.3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="account.html" class="icon-btn" aria-label="My account">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="1.9"/>
+              <path d="M5 19.5C5.9 16.3 8.7 14.5 12 14.5C15.3 14.5 18.1 16.3 19 19.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </a>
+          <a href="booking.html" class="btn-book-now">Book Now</a>
+        </div>
       </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <section class="page-hero-banner" aria-labelledby="support-heading">
-      <div class="container page-hero-inner">
-        <span class="page-hero-eyebrow">Help on the road</span>
-        <h1 id="support-heading" class="page-hero-title">Roadside Support</h1>
-        <p class="page-hero-subtitle">Safety comes first. Use the emergency contacts below when needed, then follow the assistance details on your booking voucher.</p>
-      </div>
-    </section>
+  <!-- Main Content -->
+  <main id="main-content" class="page-main">
+    <div class="container">
+      <!-- Breadcrumb -->
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ol class="breadcrumb-list">
+          <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
+          <li class="breadcrumb-separator" aria-hidden="true">&gt;</li>
+          <li class="breadcrumb-item" aria-current="page"><span>Support</span></li>
+        </ol>
+      </nav>
 
-    <section class="section-block section-white" aria-label="Roadside assistance guidance">
-      <div class="container">
-        <div class="status-banner is-amber" role="note">
-          If anyone is injured or in immediate danger, contact local emergency services first. Do not wait for a rental support response.
+      <!-- Hero Header -->
+      <section class="page-hero" aria-labelledby="support-page-title">
+        <h1 id="support-page-title" class="page-title">Contact &amp; Roadside Support</h1>
+        <p class="page-subtitle">We're here to help you during your rental journey.</p>
+      </section>
+
+      <!-- Emergency Assistance Banner Card -->
+      <section class="emergency-banner" aria-labelledby="emergency-banner-title">
+        <div class="emergency-banner-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.5L21.5 19.5H2.5L12 3.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 9.5V13.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="16.8" r="1" fill="currentColor"/>
+          </svg>
         </div>
-        <div class="vehicle-grid vehicle-grid-2" style="margin-top:1.5rem;">
-          <article class="card">
-            <span class="section-eyebrow">Emergency contacts</span>
-            <h2>Get urgent help</h2>
-            <ul>
-              <li><strong>Punjab emergency services:</strong> <a href="tel:1122">1122</a> (Rescue 1122).</li>
-              <li><strong>National highways and motorways:</strong> <a href="tel:130">130</a> (National Highways &amp; Motorway Police).</li>
-              <li>In other areas, call the local emergency service for your location.</li>
-            </ul>
-            <p>
-              <a href="https://www.rescue.gov.pk/" target="_blank" rel="noopener noreferrer">Punjab Rescue 1122</a>
-              &middot;
-              <a href="https://nhmp.gov.pk/" target="_blank" rel="noopener noreferrer">NHMP official site</a>
-            </p>
-          </article>
-          <article class="card">
-            <span class="section-eyebrow">Vehicle breakdown</span>
-            <h2>Request rental assistance</h2>
-            <ol>
-              <li>Move to a safe place away from traffic if possible, switch on hazard lights, and stay clear of the roadway.</li>
-              <li>Use the roadside-assistance contact listed on your booking voucher or rental agreement.</li>
-              <li>Share your booking reference, vehicle registration, and location when you contact the provider.</li>
-            </ol>
-            <p class="status-banner is-info">
-              This website does not publish a direct RentRide roadside hotline. Check your booking documents for the provider's current contact number and confirm whether 24/7 assistance is included.
-            </p>
-          </article>
+        <h2 id="emergency-banner-title" class="emergency-banner-title">Need Emergency Assistance?</h2>
+        <p class="emergency-banner-text">Get help if your rental vehicle breaks down.</p>
+        <button type="button" id="emergency-help-btn" class="btn-emergency">
+          Open Support Form
+        </button>
+      </section>
+
+      <section class="urgent-contact-card" aria-labelledby="urgent-contact-heading">
+        <h2 id="urgent-contact-heading">Public emergency contacts</h2>
+        <p>If anyone is injured or in immediate danger, contact local emergency services first.</p>
+        <ul>
+          <li><strong>Punjab emergency services:</strong> <a href="tel:1122">1122</a> (Rescue 1122).</li>
+          <li><strong>National highways and motorways:</strong> <a href="tel:130">130</a> (National Highways &amp; Motorway Police).</li>
+          <li>Elsewhere, contact the local emergency service for your location.</li>
+        </ul>
+        <p>For a vehicle breakdown, use the roadside contact on your booking voucher or rental agreement.</p>
+        <p>
+          <a href="https://www.rescue.gov.pk/" target="_blank" rel="noopener noreferrer">Punjab Rescue 1122</a>
+          &middot;
+          <a href="https://nhmp.gov.pk/" target="_blank" rel="noopener noreferrer">NHMP official site</a>
+        </p>
+      </section>
+
+      <!-- Interactive Support Topic Selector -->
+      <section class="topic-selector-section" aria-labelledby="topic-selector-heading">
+        <h2 id="topic-selector-heading" class="section-heading">Select a support topic</h2>
+        <p class="section-helper">Choose an issue type below to pre-select your support topic and save your preference.</p>
+
+        <div class="topic-grid" role="group" aria-labelledby="topic-selector-heading">
+          <button type="button" class="topic-btn" data-topic="Breakdown" aria-pressed="false">
+            <span class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="topic-label">Breakdown</span>
+          </button>
+
+          <button type="button" class="topic-btn" data-topic="Flat Tyre" aria-pressed="false">
+            <span class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.9"/>
+                <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M12 3.5V9M12 15V20.5M3.5 12H9M15 12H20.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="topic-label">Flat Tyre</span>
+          </button>
+
+          <button type="button" class="topic-btn" data-topic="Battery Problem" aria-pressed="false">
+            <span class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="7" width="18" height="12" rx="2" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M7 7V5M17 7V5M12.5 10L10.5 13H13.5L11.5 16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <span class="topic-label">Battery Problem</span>
+          </button>
+
+          <button type="button" class="topic-btn" data-topic="Accident" aria-pressed="false">
+            <span class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M12 3.5L21 19H3L12 3.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                <path d="M12 9.5V13.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                <circle cx="12" cy="16.2" r="0.9" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="topic-label">Accident</span>
+          </button>
+
+          <button type="button" class="topic-btn" data-topic="General Support" aria-pressed="false">
+            <span class="topic-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M21 12a8.5 8.5 0 0 1-8.5 8.5c-1.4 0-2.7-.3-3.9-.9L3.5 21l1.4-4.7A8.4 8.4 0 0 1 4 12a8.5 8.5 0 1 1 17 0Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+                <path d="M9.5 9.8a2.5 2.5 0 0 1 4.9.7c0 1.5-2.2 2-2.2 3.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                <circle cx="12.2" cy="16.4" r="0.9" fill="currentColor"/>
+              </svg>
+            </span>
+            <span class="topic-label">General Support</span>
+          </button>
         </div>
-        <div class="section-header-row" style="margin-top:2rem;">
-          <p class="section-subtitle">For booking questions, see the <a href="faq.html">FAQ &amp; Policies</a> page.</p>
-          <a href="booking.html" class="btn btn-primary">View Booking Options</a>
+
+        <p id="topic-selection-status" class="topic-status" aria-live="polite"></p>
+      </section>
+
+      <!-- Contact / Support Form -->
+      <section id="contact" class="support-form-card" aria-labelledby="support-form-heading">
+        <div class="form-card-header">
+          <h2 id="support-form-heading" class="form-card-title">Contact/Support Form</h2>
+          <p class="form-card-subtitle">All fields marked with <span class="required-mark" aria-hidden="true">*</span> are required. This demo validates and summarizes the details locally; it does not send a request.</p>
         </div>
-        <article class="card support-request-card" style="margin-top:2rem;">
-          <h2>Roadside assistance details</h2>
-          <p>Use this form to organize the details you will provide to the rental provider. It does not send an assistance request; use the contact on your rental agreement.</p>
-          <form id="roadsideForm" novalidate>
-            <div class="grid-2">
-              <div class="form-field">
-                <label for="supportName">Your name</label>
-                <input class="form-control" id="supportName" name="name" autocomplete="name" required>
-              </div>
-              <div class="form-field">
-                <label for="supportPhone">Callback phone</label>
-                <input class="form-control" id="supportPhone" name="phone" type="tel" autocomplete="tel" required>
-              </div>
-              <div class="form-field">
-                <label for="supportReference">Booking reference</label>
-                <input class="form-control" id="supportReference" name="reference" required>
-              </div>
-              <div class="form-field">
-                <label for="supportLocation">Current location</label>
-                <input class="form-control" id="supportLocation" name="location" required>
-              </div>
-            </div>
+
+        <form id="support-form" class="support-form" novalidate>
+          <div class="form-grid">
+            <!-- Row 1: Full Name (left) | Email Address (right) -->
             <div class="form-field">
-              <label for="supportIssue">What happened?</label>
-              <textarea class="form-control" id="supportIssue" name="issue" rows="4" required></textarea>
+              <label for="full-name" class="field-label">
+                Full Name <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="full-name"
+                name="fullName"
+                class="field-input"
+                placeholder="e.g. Ayesha Khan"
+                autocomplete="name"
+                required
+                aria-invalid="false"
+                aria-describedby="full-name-error"
+              >
+              <p id="full-name-error" class="field-error" aria-live="polite"></p>
             </div>
-            <button class="btn btn-primary" type="submit">Validate details</button>
-            <p id="roadsideFormStatus" role="status" aria-live="polite"></p>
-          </form>
-        </article>
-      </div>
-    </section>
+
+            <div class="form-field">
+              <label for="email-address" class="field-label">
+                Email Address <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="email-address"
+                name="email"
+                class="field-input"
+                placeholder="e.g. ayesha.khan@example.com"
+                autocomplete="email"
+                required
+                aria-invalid="false"
+                aria-describedby="email-address-error"
+              >
+              <p id="email-address-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <!-- Row 2: Booking ID (left) | Support Topic (right) -->
+            <div class="form-field">
+              <label for="booking-id" class="field-label">
+                Booking ID <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="booking-id"
+                name="bookingId"
+                class="field-input"
+                placeholder="e.g. RR-2026-4812"
+                required
+                aria-invalid="false"
+                aria-describedby="booking-id-hint booking-id-error"
+              >
+              <p id="booking-id-hint" class="field-hint">Format: RR-1234 or RR-2026-4812</p>
+              <p id="booking-id-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="support-topic" class="field-label">
+                Support Topic <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="support-topic"
+                name="supportTopic"
+                class="field-input field-select"
+                required
+                aria-invalid="false"
+                aria-describedby="support-topic-error"
+              >
+                <option value="">Select a support topic...</option>
+                <option value="Breakdown">Breakdown</option>
+                <option value="Flat Tyre">Flat Tyre</option>
+                <option value="Battery Problem">Battery Problem</option>
+                <option value="Accident">Accident</option>
+                <option value="General Support">General Support</option>
+              </select>
+              <p id="support-topic-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <!-- Row 3: Vehicle Registration Number (left) | Current Location (right) -->
+            <div class="form-field">
+              <label for="vehicle-reg" class="field-label">
+                Vehicle Registration Number <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="vehicle-reg"
+                name="vehicleReg"
+                class="field-input"
+                placeholder="e.g. ICT-4821"
+                required
+                aria-invalid="false"
+                aria-describedby="vehicle-reg-error"
+              >
+              <p id="vehicle-reg-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <div class="form-field">
+              <label for="current-location" class="field-label">
+                Current Location <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="current-location"
+                name="currentLocation"
+                class="field-input"
+                placeholder="e.g. M-2 Motorway, near Chakri Rest Area"
+                required
+                aria-invalid="false"
+                aria-describedby="current-location-error"
+              >
+              <p id="current-location-error" class="field-error" aria-live="polite"></p>
+            </div>
+
+            <!-- Row 4 (full width): Describe Your Issue -->
+            <div class="form-field form-field-full">
+              <div class="field-label-row">
+                <label for="issue-description" class="field-label">
+                  Describe Your Issue <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <span id="issue-char-count" class="char-counter" aria-live="polite">0 / 500 characters</span>
+              </div>
+              <textarea
+                id="issue-description"
+                name="issueDescription"
+                class="field-input field-textarea"
+                rows="4"
+                maxlength="500"
+                placeholder="Describe what happened, dashboard warning lights, landmarks, or how we can help (minimum 20 characters)..."
+                required
+                aria-invalid="false"
+                aria-describedby="issue-description-hint issue-description-error"
+              ></textarea>
+              <p id="issue-description-hint" class="field-hint">Please include at least 20 characters with key details.</p>
+              <p id="issue-description-error" class="field-error" aria-live="polite"></p>
+            </div>
+          </div>
+
+          <div class="form-submit-row">
+            <button type="submit" id="submit-request-btn" class="btn-submit-request">
+              Submit Request
+            </button>
+          </div>
+        </form>
+
+        <!-- Accessible Confirmation Summary Card -->
+        <div
+          id="support-confirmation"
+          class="confirmation-card"
+          role="status"
+          aria-live="polite"
+          tabindex="-1"
+          hidden
+        >
+          <div class="confirmation-badge">Request Received</div>
+          <h3 class="confirmation-title">Support Request Submitted</h3>
+          <p class="confirmation-message">
+            Your details were validated and summarized in this browser only. No request was sent; contact the provider using the details in your rental agreement.
+          </p>
+
+          <div class="confirmation-ref-box">
+            <span class="confirmation-ref-label">Reference ID</span>
+            <strong id="conf-reference-id" class="confirmation-ref-value">RR-SUP-000000</strong>
+          </div>
+
+          <dl class="confirmation-summary-grid">
+            <div class="summary-item">
+              <dt>Support Topic</dt>
+              <dd id="conf-topic">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Full Name</dt>
+              <dd id="conf-name">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Email Address</dt>
+              <dd id="conf-email">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Booking ID</dt>
+              <dd id="conf-booking">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Vehicle Registration</dt>
+              <dd id="conf-vehicle">—</dd>
+            </div>
+            <div class="summary-item">
+              <dt>Current Location</dt>
+              <dd id="conf-location">—</dd>
+            </div>
+            <div class="summary-item summary-item-full">
+              <dt>Issue Summary</dt>
+              <dd id="conf-issue">—</dd>
+            </div>
+          </dl>
+
+          <div class="confirmation-actions">
+            <button type="button" id="reset-support-form-btn" class="btn-reset-form">
+              Submit Another Request
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bottom Contact Cards (2-Column Grid) -->
+      <section class="contact-channels-section" aria-label="Direct support contact channels">
+        <div class="contact-cards-grid">
+          <article class="contact-channel-card">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.9"/>
+                <path d="M4 7L12 13L20 7" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 class="channel-title">Email Support</h2>
+            <p class="channel-desc">Project-listed email address. Confirm it against your booking documents before sending personal information.</p>
+            <a href="mailto:support@rentride.com" class="channel-link">support@rentride.com</a>
+          </article>
+
+          <article class="contact-channel-card">
+            <div class="channel-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M5.5 4.5H9L10.8 9L8.5 10.6A14 14 0 0 0 13.4 15.5L15 13.2L19.5 15V18.5A1.5 1.5 0 0 1 18 20C10.8 20 4 13.2 4 6A1.5 1.5 0 0 1 5.5 4.5Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h2 class="channel-title">Phone Support</h2>
+            <p class="channel-desc">Project-listed phone number. Confirm it is current and included in your rental agreement before relying on it.</p>
+            <a href="tel:+9251111736874" class="channel-link">+92 51 111-736-874</a>
+          </article>
+        </div>
+        <p class="contact-data-note" role="note">The email and phone shown above are unverified project data. Use contact details confirmed by your rental provider for assistance.</p>
+      </section>
+    </div>
   </main>
 
+  <!-- Shared RentRide Footer -->
   <footer class="site-footer">
-    <div class="container footer-columns">
-      <div class="footer-col">
-        <h2 class="footer-brand-heading">Book Smarter &ndash; Travel Better</h2>
-        <p class="footer-brand-copy">If there is immediate danger, contact local emergency services first.</p>
+    <div class="container footer-grid">
+      <div class="footer-brand-col">
+        <p class="footer-tagline">Book Smarter &ndash; Travel Better</p>
+        <p class="footer-subtext">Rental guidance, booking information, and roadside contact details confirmed by your provider.</p>
+        <p class="footer-copy">&copy; 2026 RentRide. All rights reserved.</p>
       </div>
-      <div class="footer-col">
-        <h2 class="footer-col-heading">Quick Links</h2>
+
+      <div class="footer-col footer-col-bordered">
+        <h2 class="footer-heading">Quick Links</h2>
         <ul class="footer-links">
           <li><a href="../index.html">Home</a></li>
-          <li><a href="fleet.html">Fleet</a></li>
           <li><a href="booking.html">Booking</a></li>
+          <li><a href="account.html">Account</a></li>
+          <li><a href="support.html">Help</a></li>
         </ul>
       </div>
-      <div class="footer-col">
-        <h2 class="footer-col-heading">Explore</h2>
+
+      <div class="footer-col footer-col-bordered">
+        <h2 class="footer-heading">Resources</h2>
         <ul class="footer-links">
-          <li><a href="locations.html">Pickup Locations</a></li>
-          <li><a href="support.html">Roadside Support</a></li>
-          <li><a href="faq.html">FAQ &amp; Policies</a></li>
+          <li><a href="support.html">Support</a></li>
+          <li><a href="support.html#contact">Contact us</a></li>
+          <li><a href="safety.html#privacy">Privacy Policy</a></li>
+          <li><a href="safety.html#terms">Terms of service</a></li>
         </ul>
       </div>
     </div>
