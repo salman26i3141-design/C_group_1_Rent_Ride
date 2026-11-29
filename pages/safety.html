@@ -6,13 +6,13 @@
   <meta name="description" content="RentRide Safety & Policies — Rental safety guidelines, privacy policy, and terms of service.">
   <title>Safety &amp; Policies | RentRide</title>
 
+<!--SAFETY-->
   <!-- Google Fonts: Poppins for headings, Inter for body -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/safety.css">
-  <link rel="stylesheet" href="../css/locations.css">
   <script src="../js/safety.js" defer></script>
 </head>
 <body>
@@ -76,8 +76,6 @@
                 <li class="dropdown-section-label" role="presentation">Help &amp; Policies</li>
                 <li><a href="faq.html" class="dropdown-link">FAQ</a></li>
                 <li><a href="safety.html" class="dropdown-link is-current" aria-current="page">Safety &amp; Policies</a></li>
-                <li><a href="faq.html" class="dropdown-link">FAQ &amp; Help</a></li>
-
                 <li class="dropdown-section-label" role="presentation">Vehicles &amp; Booking</li>
                 <li><a href="vehicle-details.html" class="dropdown-link">Vehicle Details</a></li>
                 <li><a href="confirmation.html" class="dropdown-link">Confirmation</a></li>
@@ -113,67 +111,179 @@
     </div>
   </header>
 
-  <!-- Main Content Shell -->
+  <!-- Main Content -->
   <main id="main-content" class="page-main">
     <div class="container">
+      <!-- Breadcrumb -->
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <ol class="breadcrumb-list">
           <li class="breadcrumb-item"><a href="../index.html">Home</a></li>
           <li class="breadcrumb-separator" aria-hidden="true">&gt;</li>
-          <li class="breadcrumb-item" aria-current="page"><span>Safety &amp; Policies</span></li>
+          <li class="breadcrumb-item" aria-current="page"><span>Safety</span></li>
         </ol>
       </nav>
 
+      <!-- Page Hero -->
       <section class="page-hero" aria-labelledby="safety-page-title">
-        <h1 id="safety-page-title" class="page-title">Safety &amp; Policies</h1>
-        <p class="page-subtitle">Use this pre-trip checklist and eligibility guide before confirming a rental. Final requirements are set by the rental provider.</p>
+        <span class="hero-kicker">RentRide Road Safety Standards</span>
+        <h1 id="safety-page-title" class="page-title">Pre-Trip Vehicle Safety Inspection</h1>
+        <p class="page-subtitle">
+          Complete this 12-point walk-around check before starting your journey. Verify key systems and save your inspection progress before hitting the road.
+        </p>
       </section>
 
-      <div class="shell-anchors" aria-label="Safety tools and policies">
-        <section class="shell-card">
-          <h2>Pre-trip safety checklist</h2>
-          <p>Check each item before setting off.</p>
-          <div class="safety-checklist">
-            <label><input type="checkbox" data-safety-check> Inspect tyres, lights, mirrors, and windshield.</label>
-            <label><input type="checkbox" data-safety-check> Confirm seat belts and child restraints are working.</label>
-            <label><input type="checkbox" data-safety-check> Record existing vehicle damage with photos.</label>
-            <label><input type="checkbox" data-safety-check> Check fuel level, documents, and emergency equipment.</label>
+      <!-- Live Inspection Progress Tracker -->
+      <section class="progress-card" aria-labelledby="progress-heading">
+        <div class="progress-header">
+          <div>
+            <h2 id="progress-heading" class="progress-title">
+              Inspection Progress: <span id="progress-percent">0%</span>
+            </h2>
+            <p id="progress-count" class="progress-count">0 of 12 checks completed</p>
           </div>
-          <p id="safetyChecklistProgress" role="status" aria-live="polite">0 of 4 checks complete.</p>
-        </section>
+          <span id="progress-status-badge" class="status-badge is-idle">Inspection Pending</span>
+        </div>
 
-        <section class="shell-card">
-          <h2>Driver age &amp; coverage eligibility</h2>
-          <p>This is a general guide, not a booking approval. Confirm the provider's age, licence, and insurance rules before travel.</p>
-          <form id="eligibilityForm" novalidate>
-            <label for="driverAge">Driver age</label>
-            <input id="driverAge" type="number" min="16" max="100" required>
-            <label for="validLicence">Valid driving licence</label>
-            <select id="validLicence" required>
-              <option value="">Choose an option</option>
+        <div
+          class="progress-track"
+          id="progress-track"
+          role="progressbar"
+          aria-label="Pre-trip inspection completion"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+        >
+          <div id="progress-bar-fill" class="progress-fill"></div>
+        </div>
+
+        <div class="progress-actions">
+          <button type="button" id="save-progress-btn" class="btn-primary">
+            Save Progress
+          </button>
+          <button type="button" id="reset-checklist-btn" class="btn-secondary">
+            Reset Checklist
+          </button>
+        </div>
+
+        <div
+          id="safety-toast"
+          class="safety-toast"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></div>
+      </section>
+
+      <!-- Topic Filter & Search Bar -->
+      <section class="safety-controls" aria-label="Filter and search safety checks">
+        <div class="search-wrapper">
+          <label for="safety-search" class="visually-hidden">Search inspection checks</label>
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+            <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <input
+            type="search"
+            id="safety-search"
+            class="search-input"
+            placeholder="Search inspection items (e.g., tyres, brakes, first-aid)..."
+            autocomplete="off"
+          >
+          <button
+            type="button"
+            id="safety-search-clear"
+            class="search-clear-btn"
+            aria-label="Clear search query"
+            hidden
+          >
+            &times;
+          </button>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Filter checks by vehicle area">
+          <button type="button" class="filter-btn is-active" data-topic="All Checks" aria-pressed="true">All Checks</button>
+          <button type="button" class="filter-btn" data-topic="Exterior & Lights" aria-pressed="false">Exterior &amp; Lights</button>
+          <button type="button" class="filter-btn" data-topic="Brakes & Tyres" aria-pressed="false">Brakes &amp; Tyres</button>
+          <button type="button" class="filter-btn" data-topic="Interior & Cabin" aria-pressed="false">Interior &amp; Cabin</button>
+          <button type="button" class="filter-btn" data-topic="Emergency Kit" aria-pressed="false">Emergency Kit</button>
+        </div>
+
+        <p id="safety-results-status" class="results-status" aria-live="polite"></p>
+      </section>
+
+      <!-- JS-Rendered Interactive Safety Checklist -->
+      <section class="checklist-section" aria-label="Pre-trip inspection checklist">
+        <div id="safety-checklist" class="checklist-grid"></div>
+
+        <div id="safety-empty-state" class="empty-state" hidden>
+          <p class="empty-state-title">No matching inspection items found.</p>
+          <p class="empty-state-text">Try a different keyword or reset the topic filter to view all safety checks.</p>
+          <button type="button" id="safety-reset-filters" class="btn-secondary">Reset Filters</button>
+        </div>
+      </section>
+
+      <section class="eligibility-card" aria-labelledby="eligibility-heading">
+        <h2 id="eligibility-heading">Driver age &amp; coverage eligibility</h2>
+        <p>This is a general pre-screen, not rental approval. Providers may set a higher minimum age and different licence or coverage requirements.</p>
+        <form id="eligibility-form" class="eligibility-form" novalidate>
+          <div>
+            <label for="eligibility-age">Driver age</label>
+            <input id="eligibility-age" name="age" type="number" min="18" max="100" inputmode="numeric" required>
+          </div>
+          <div>
+            <label for="eligibility-licence">Do you have a valid driving licence?</label>
+            <select id="eligibility-licence" name="licence" required>
+              <option value="">Select an answer</option>
               <option value="yes">Yes</option>
               <option value="no">No</option>
             </select>
-            <label for="coverageChoice">Rental coverage selected</label>
-            <select id="coverageChoice" required>
-              <option value="">Choose an option</option>
+          </div>
+          <div>
+            <label for="eligibility-coverage">Have you reviewed the rental coverage options?</label>
+            <select id="eligibility-coverage" name="coverage" required>
+              <option value="">Select an answer</option>
               <option value="yes">Yes</option>
               <option value="no">Not yet</option>
             </select>
-            <button type="submit">Check eligibility</button>
-          </form>
-          <p id="eligibilityResult" role="status" aria-live="polite"></p>
-        </section>
+          </div>
+          <button type="submit" class="btn-primary">Check eligibility</button>
+        </form>
+        <p id="eligibility-result" class="eligibility-result" role="status" aria-live="polite"></p>
+      </section>
 
-        <section id="privacy" class="shell-card">
+      <!-- Safety Reminder & Emergency Quick-Link Card -->
+      <section class="safety-reminder-card" aria-labelledby="safety-reminder-heading">
+        <div class="reminder-icon-wrap" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M12 3.5L21.5 19.5H2.5L12 3.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 9.5V13.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="12" cy="16.8" r="1" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="reminder-content">
+          <span class="reminder-badge">Critical Safety Reminder</span>
+          <h2 id="safety-reminder-heading" class="reminder-title">Do Not Drive If Brakes, Tyres, or Steering Fail Inspection</h2>
+          <p class="reminder-text">
+            Your safety comes first. If you notice worn tyre tread, soft brake response, pulling steering, active red dashboard warning lights, or missing emergency gear, keep the vehicle parked and contact the rental provider using the details in your booking documents.
+          </p>
+          <div class="reminder-actions">
+            <a href="support.html" class="btn-emergency">Request Roadside Assistance</a>
+            <a href="faq.html" class="btn-outline-dark">View Insurance &amp; Policies</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rental Policy Anchors for Footer Links -->
+      <section class="policy-reference-grid" aria-label="Rental safety and legal summaries">
+        <article id="privacy" class="policy-card">
           <h2>Privacy Policy</h2>
-          <p>Only enter information needed to arrange a rental. This demonstration site stores interactive preferences in your browser and does not submit this eligibility check to a rental provider.</p>
-        </section>
-        <section id="terms" class="shell-card">
+          <p>This demonstration checklist stores progress in your browser. It does not collect licence details or submit eligibility information to a rental provider.</p>
+        </article>
+        <article id="terms" class="policy-card">
           <h2>Terms of Service</h2>
-          <p>Displayed rates and eligibility guidance are illustrative. A rental is subject to the provider's agreement, availability, licence checks, and confirmed coverage terms.</p>
-        </section>
-      </div>
+          <p>Displayed guidance is general. Follow applicable laws and the terms in your rental agreement, and report vehicle issues using the provider's confirmed contact details.</p>
+        </article>
+      </section>
     </div>
   </main>
 
