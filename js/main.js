@@ -400,7 +400,7 @@
       params.set("days", String(extraDays));
     }
     const qs = params.toString();
-    window.location.href = resolvePagePath("pages/booking.html") + (qs ? `?${qs}` : "");
+    window.location.href = resolvePagePath("booking.html") + (qs ? `?${qs}` : "");
   }
 
   function syncHeaderBadges() {
@@ -486,7 +486,7 @@
         </div>
         <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
           <a href="${accountUrl}" class="btn btn-primary" style="flex:1;">Go to Member Account</a>
-          <a href="${resolvePagePath("pages/booking.html")}" class="btn btn-secondary" style="flex:1;">Book a Vehicle</a>
+          <a href="${resolvePagePath("booking.html")}" class="btn btn-secondary" style="flex:1;">Book a Vehicle</a>
         </div>
       `;
     }
