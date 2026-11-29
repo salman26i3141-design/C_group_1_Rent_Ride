@@ -64,7 +64,7 @@
       id: "executive-touring-sedan",
       name: "Executive Touring Sedan",
       category: "Sedan",
-      image: "hero-car.jpg",
+      image: "pages/images/hyundai-elantra.jpg",
       rate: 58,
       cities: ["Islamabad", "Lahore", "Karachi", "Rawalpindi"],
       seats: 5,
