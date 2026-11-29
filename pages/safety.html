@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="../css/safety.css">
+  <link rel="stylesheet" href="../css/locations.css">
   <script src="../js/safety.js" defer></script>
 </head>
 <body>
@@ -55,8 +56,8 @@
               </a>
             </li>
             <li><a href="fleet.html" class="nav-link">Fleet</a></li>
-            <li><a href="../booking.html" class="nav-link">Booking</a></li>
-            <li><a href="../addons.html" class="nav-link">Add-ons</a></li>
+            <li><a href="booking.html" class="nav-link">Booking</a></li>
+            <li><a href="addons.html" class="nav-link">Add-ons</a></li>
             <li class="nav-dropdown">
               <button
                 type="button"
@@ -79,7 +80,7 @@
 
                 <li class="dropdown-section-label" role="presentation">Vehicles &amp; Booking</li>
                 <li><a href="vehicle-details.html" class="dropdown-link">Vehicle Details</a></li>
-                <li><a href="../confirmation.html" class="dropdown-link">Confirmation</a></li>
+                <li><a href="confirmation.html" class="dropdown-link">Confirmation</a></li>
 
                 <li class="dropdown-section-label" role="presentation">Account &amp; Offers</li>
                 <li><a href="saved-trips.html" class="dropdown-link">Saved Trips</a></li>
@@ -106,7 +107,7 @@
               <path d="M5 19.5C5.9 16.3 8.7 14.5 12 14.5C15.3 14.5 18.1 16.3 19 19.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
             </svg>
           </a>
-          <a href="../booking.html" class="btn-book-now">Book Now</a>
+          <a href="booking.html" class="btn-book-now">Book Now</a>
         </div>
       </div>
     </div>
@@ -125,17 +126,52 @@
 
       <section class="page-hero" aria-labelledby="safety-page-title">
         <h1 id="safety-page-title" class="page-title">Safety &amp; Policies</h1>
-        <p class="page-subtitle">Page shell ready — vehicle safety standards, privacy policy, and terms of service sections go here.</p>
+        <p class="page-subtitle">Use this pre-trip checklist and eligibility guide before confirming a rental. Final requirements are set by the rental provider.</p>
       </section>
 
-      <div class="shell-anchors" aria-label="Policy sections">
+      <div class="shell-anchors" aria-label="Safety tools and policies">
+        <section class="shell-card">
+          <h2>Pre-trip safety checklist</h2>
+          <p>Check each item before setting off.</p>
+          <div class="safety-checklist">
+            <label><input type="checkbox" data-safety-check> Inspect tyres, lights, mirrors, and windshield.</label>
+            <label><input type="checkbox" data-safety-check> Confirm seat belts and child restraints are working.</label>
+            <label><input type="checkbox" data-safety-check> Record existing vehicle damage with photos.</label>
+            <label><input type="checkbox" data-safety-check> Check fuel level, documents, and emergency equipment.</label>
+          </div>
+          <p id="safetyChecklistProgress" role="status" aria-live="polite">0 of 4 checks complete.</p>
+        </section>
+
+        <section class="shell-card">
+          <h2>Driver age &amp; coverage eligibility</h2>
+          <p>This is a general guide, not a booking approval. Confirm the provider's age, licence, and insurance rules before travel.</p>
+          <form id="eligibilityForm" novalidate>
+            <label for="driverAge">Driver age</label>
+            <input id="driverAge" type="number" min="16" max="100" required>
+            <label for="validLicence">Valid driving licence</label>
+            <select id="validLicence" required>
+              <option value="">Choose an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">No</option>
+            </select>
+            <label for="coverageChoice">Rental coverage selected</label>
+            <select id="coverageChoice" required>
+              <option value="">Choose an option</option>
+              <option value="yes">Yes</option>
+              <option value="no">Not yet</option>
+            </select>
+            <button type="submit">Check eligibility</button>
+          </form>
+          <p id="eligibilityResult" role="status" aria-live="polite"></p>
+        </section>
+
         <section id="privacy" class="shell-card">
           <h2>Privacy Policy</h2>
-          <p>Content pending.</p>
+          <p>Only enter information needed to arrange a rental. This demonstration site stores interactive preferences in your browser and does not submit this eligibility check to a rental provider.</p>
         </section>
         <section id="terms" class="shell-card">
           <h2>Terms of Service</h2>
-          <p>Content pending.</p>
+          <p>Displayed rates and eligibility guidance are illustrative. A rental is subject to the provider's agreement, availability, licence checks, and confirmed coverage terms.</p>
         </section>
       </div>
     </div>
@@ -154,7 +190,7 @@
         <h2 class="footer-heading">Quick Links</h2>
         <ul class="footer-links">
           <li><a href="../index.html">Home</a></li>
-          <li><a href="../booking.html">Booking</a></li>
+          <li><a href="booking.html">Booking</a></li>
           <li><a href="account.html">Account</a></li>
           <li><a href="faq.html">FAQ &amp; Help</a></li>
         </ul>

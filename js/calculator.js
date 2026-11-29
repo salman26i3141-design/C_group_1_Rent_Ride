@@ -21,6 +21,8 @@
     const fuelPriceInput = document.getElementById("calcFuelPrice");
     const durationInput = document.getElementById("calcDays");
     const dailyRateInput = document.getElementById("calcDailyRate");
+    const startDateInput = document.getElementById("calcStartDate");
+    const endDateInput = document.getElementById("calcEndDate");
     const resetBtn = document.getElementById("calcResetBtn");
 
     const errDistance = document.getElementById("errDistance");
@@ -28,6 +30,7 @@
     const errFuelPrice = document.getElementById("errFuelPrice");
     const errDays = document.getElementById("errDays");
     const errDailyRate = document.getElementById("errDailyRate");
+    const errDateRange = document.getElementById("errDateRange");
 
     const resFuelLitres = document.getElementById("resFuelLitres");
     const resFuelCost = document.getElementById("resFuelCost");
@@ -100,6 +103,30 @@
         ok = false;
       } else {
         setError(fuelPriceInput, errFuelPrice, "");
+      }
+
+      const startDate = startDateInput ? startDateInput.value : "";
+      const endDate = endDateInput ? endDateInput.value : "";
+      if (startDate || endDate) {
+        if (!startDate || !endDate) {
+          setError(endDateInput, errDateRange, "Choose both trip dates or leave both blank.");
+          ok = false;
+        } else {
+          const start = new Date(`${startDate}T00:00:00`);
+          const end = new Date(`${endDate}T00:00:00`);
+          if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end < start) {
+            setError(endDateInput, errDateRange, "End date must be the same as or later than the start date.");
+            ok = false;
+          } else {
+            setError(endDateInput, errDateRange, "");
+            if (durationInput) {
+              const dateDays = Math.max(1, Math.round((end - start) / 86400000));
+              durationInput.value = String(dateDays);
+            }
+          }
+        }
+      } else {
+        setError(endDateInput, errDateRange, "");
       }
 
       const days = Number(durationInput ? durationInput.value : 0);
@@ -184,7 +211,7 @@
       });
     });
 
-    [distanceInput, mileageInput, fuelPriceInput, durationInput, dailyRateInput].forEach((el) => {
+    [distanceInput, mileageInput, fuelPriceInput, durationInput, dailyRateInput, startDateInput, endDateInput].forEach((el) => {
       if (el) {
         el.addEventListener("input", () => {
           syncPresetHighlight();
@@ -207,6 +234,8 @@
         if (fuelPriceInput) fuelPriceInput.value = "1.05";
         if (durationInput) durationInput.value = "3";
         if (dailyRateInput) dailyRateInput.value = "58";
+        if (startDateInput) startDateInput.value = "";
+        if (endDateInput) endDateInput.value = "";
         try {
           localStorage.removeItem(RR.KEYS.ESTIMATOR_PREFILL);
         } catch {

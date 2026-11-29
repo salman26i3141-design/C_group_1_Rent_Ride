@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Explore RentRide pickup service areas in Islamabad, Lahore, and Karachi.">
+  <title>Pickup Locations | RentRide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <link rel="stylesheet" href="../css/locations.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/service-pages.js" defer></script>
+</head>
+<body class="service-info-page">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="RentRide Home">
+        <span class="brand-wordmark">Rent<span class="brand-ride">Ride</span></span>
+      </a>
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="../index.html">Home</a></li>
+          <li><a class="nav-link" href="fleet.html">Fleet</a></li>
+          <li><a class="nav-link" href="booking.html">Booking</a></li>
+          <li><a class="nav-link" href="addons.html">Add-ons</a></li>
+          <li class="nav-more-item">
+            <button type="button" class="nav-more-btn" id="moreNavBtn" aria-expanded="false" aria-haspopup="true" aria-controls="moreNavMenu">
+              <span>More</span>
+              <svg class="nav-chevron-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="moreNavMenu" hidden>
+              <li class="nav-dropdown-label" role="presentation">Tools &amp; Pages</li>
+              <li><a class="nav-dropdown-link" href="trip-planner.html">Trip Planner</a></li>
+              <li><a class="nav-dropdown-link" href="calculator.html">Fare &amp; Fuel Calculator</a></li>
+              <li class="nav-dropdown-divider" role="presentation"></li>
+              <li class="nav-dropdown-label" role="presentation">Explore RentRide</li>
+              <li><a class="nav-dropdown-link" href="deals.html">Deals &amp; Offers</a></li>
+              <li><a class="nav-dropdown-link" href="locations.html" aria-current="page">Pickup Locations</a></li>
+              <li><a class="nav-dropdown-link" href="support.html">Roadside Support</a></li>
+              <li><a class="nav-dropdown-link" href="saved-trips.html">Saved Trips</a></li>
+              <li><a class="nav-dropdown-link" href="faq.html">FAQ &amp; Policies</a></li>
+              <li><a class="nav-dropdown-link" href="safety.html">Safety &amp; Inspection</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+      <div class="header-controls">
+        <a href="booking.html" class="btn-book-header">Book Now</a>
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero-banner" aria-labelledby="locations-heading">
+      <div class="container page-hero-inner">
+        <span class="page-hero-eyebrow">Explore RentRide</span>
+        <h1 id="locations-heading" class="page-hero-title">Pickup Locations</h1>
+        <p class="page-hero-subtitle">Choose a city and confirm the available pickup point for your dates during booking.</p>
+      </div>
+    </section>
+
+    <section class="section-block section-white" aria-label="Pickup service areas">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">City service areas</span>
+            <h2 class="section-title">Pickup across Pakistan</h2>
+            <p class="section-subtitle">Exact meeting points and availability are confirmed with each reservation.</p>
+          </div>
+          <a href="booking.html" class="btn btn-primary">Start a Booking</a>
+        </div>
+        <label class="locations-search" for="locationSearchInput">Search city or pickup area</label>
+        <input id="locationSearchInput" class="form-control locations-search-input" type="search" placeholder="e.g. Lahore or airport" autocomplete="off">
+        <button type="button" class="btn btn-outline location-nearby-button" id="nearbyLocationBtn">Suggest nearest listed city</button>
+        <p id="locationSearchStatus" role="status" aria-live="polite"></p>
+        <div class="vehicle-grid location-grid" id="locationGrid">
+          <article class="card location-card" data-location-card data-location-city="islamabad">
+            <span class="section-eyebrow">Islamabad</span>
+            <h3>Islamabad &amp; Rawalpindi</h3>
+            <p>Airport-area and central-city pickup options, subject to availability.</p>
+            <p><strong>Common areas:</strong> Islamabad International Airport, Blue Area, and central sectors.</p>
+          </article>
+          <article class="card location-card" data-location-card data-location-city="lahore">
+            <span class="section-eyebrow">Lahore</span>
+            <h3>Lahore</h3>
+            <p>Airport and city pickup options for trips around Lahore.</p>
+            <p><strong>Common areas:</strong> Allama Iqbal International Airport, Gulberg, and DHA.</p>
+          </article>
+          <article class="card location-card" data-location-card data-location-city="karachi">
+            <span class="section-eyebrow">Karachi</span>
+            <h3>Karachi</h3>
+            <p>Airport and city pickup options, confirmed for your reservation.</p>
+            <p><strong>Common areas:</strong> Jinnah International Airport, Shahrah-e-Faisal, and Clifton.</p>
+          </article>
+        </div>
+        <p class="status-banner is-info" style="margin-top:1.5rem;">
+          These are service areas, not guaranteed walk-in branch addresses. Check the pickup details shown for your selected vehicle and dates before confirming.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-columns">
+      <div class="footer-col">
+        <h2 class="footer-brand-heading">Book Smarter &ndash; Travel Better</h2>
+        <p class="footer-brand-copy">Pickup options are confirmed with each booking.</p>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-col-heading">Quick Links</h2>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="fleet.html">Fleet</a></li>
+          <li><a href="booking.html">Booking</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2 class="footer-col-heading">Explore</h2>
+        <ul class="footer-links">
+          <li><a href="locations.html">Pickup Locations</a></li>
+          <li><a href="support.html">Roadside Support</a></li>
+          <li><a href="faq.html">FAQ &amp; Policies</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

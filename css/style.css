@@ -567,6 +567,16 @@ button {
   line-height: 1.2;
 }
 
+.service-info-page {
+  --navy-primary: #0d212b;
+  --navy-secondary: #183944;
+  --navy-hover: #254653;
+}
+
+.service-info-page .page-hero-banner {
+  background: linear-gradient(135deg, #0d212b 0%, #183944 100%);
+}
+
 .section-subtitle {
   margin: 0;
   color: var(--text-secondary);

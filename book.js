@@ -198,7 +198,7 @@
             <p class="selected-car-meta">${selectedCar.category} &bull; <strong>$${selectedCar.rate}/day</strong>${cityText}</p>
           </div>
         </div>
-        <a href="search.html" class="btn btn-secondary">Change Car</a>
+        <a href="pages/fleet.html" class="btn btn-secondary">Change Car</a>
       `;
     } else {
       selectedCarBanner.innerHTML = `
@@ -206,7 +206,7 @@
           <h2 class="selected-car-title">No car selected yet</h2>
           <p class="selected-car-meta">Choose a vehicle on Search or Home to attach it to your saved ride schedule.</p>
         </div>
-        <a href="search.html" class="btn btn-secondary">Choose a Car</a>
+        <a href="pages/fleet.html" class="btn btn-secondary">Choose a Car</a>
       `;
     }
   }

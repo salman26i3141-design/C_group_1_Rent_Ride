@@ -29,6 +29,8 @@
     const applyFiltersBtn = document.getElementById("applyFiltersBtn");
     const resetFiltersBtn = document.getElementById("resetFiltersBtn");
     const emptyResetBtn = document.getElementById("emptyResetBtn");
+    const ratePeriodButtons = Array.from(document.querySelectorAll("[data-rate-period]"));
+    let ratePeriod = "daily";
 
     // Quick-View Modal elements
     const quickViewModal = document.getElementById("quickViewModal");
@@ -154,6 +156,8 @@
         .map((car) => {
           const liked = favs.includes(car.id);
           const isLimited = car.availability !== "Available";
+          const rateLabel = ratePeriod === "weekly" ? "week" : ratePeriod === "weekend" ? "weekend" : "day";
+          const rate = ratePeriod === "weekly" ? car.rate * 7 : ratePeriod === "weekend" ? car.rate * 2 : car.rate;
           return `
             <article class="vehicle-card">
               <div class="vehicle-visual">
@@ -179,7 +183,7 @@
                   <h3 class="vehicle-name">
                     <a href="vehicle-details.html?car=${encodeURIComponent(car.id)}">${RR.escapeHtml(car.name)}</a>
                   </h3>
-                  <span class="vehicle-price"><strong>$${car.rate}</strong>/day</span>
+                  <span class="vehicle-price"><strong>$${rate}</strong>/${rateLabel}</span>
                 </div>
                 <div class="vehicle-specs-row">
                   <span class="spec-chip">${car.seats} Seats</span>
@@ -347,6 +351,13 @@
 
     if (resetFiltersBtn) resetFiltersBtn.addEventListener("click", resetAllFilters);
     if (emptyResetBtn) emptyResetBtn.addEventListener("click", resetAllFilters);
+    ratePeriodButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        ratePeriod = button.dataset.ratePeriod;
+        ratePeriodButtons.forEach((option) => option.setAttribute("aria-pressed", String(option === button)));
+        renderFleet();
+      });
+    });
 
     if (gridEl) {
       gridEl.addEventListener("click", (event) => {

@@ -331,7 +331,7 @@
           <p><strong>Name:</strong> ${profile.name}</p>
           <p><strong>Email:</strong> ${profile.email}</p>
         </div>
-        <a href="booking.html" class="btn btn-primary">Update Details on Book Page</a>
+        <a href="pages/booking.html" class="btn btn-primary">Update Details on Book Page</a>
       `;
     } else {
       accountModalBody.innerHTML = `
@@ -339,7 +339,7 @@
           <p><strong>Status:</strong> Not registered yet</p>
           <p>Register your name and email on the Booking page to save your rider profile.</p>
         </div>
-        <a href="booking.html" class="btn btn-primary">Go to Register &amp; Book</a>
+        <a href="pages/booking.html" class="btn btn-primary">Go to Register &amp; Book</a>
       `;
     }
   }
@@ -430,7 +430,7 @@
         const car = CAR_CATALOG.find((item) => item.id === bookBtn.dataset.bookCar);
         if (car) {
           writeJSON(KEYS.SELECTED_CAR, car);
-          window.location.href = "booking.html";
+          window.location.href = "pages/booking.html";
         }
       }
     });

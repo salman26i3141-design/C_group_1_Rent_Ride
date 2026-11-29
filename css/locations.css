@@ -1,0 +1,61 @@
+.locations-search {
+  display: block;
+  margin: 1.5rem 0 0.4rem;
+  font-weight: 600;
+}
+
+.locations-search-input {
+  max-width: 34rem;
+}
+
+.location-nearby-button {
+  margin-top: 0.6rem;
+}
+
+.location-card[hidden] {
+  display: none;
+}
+
+.rate-preview-toggle {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.rate-preview-toggle button {
+  padding: 0.4rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 0.5rem;
+  background: var(--surface-card);
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.rate-preview-toggle button[aria-pressed="true"] {
+  border-color: var(--teal-accent);
+  background: var(--teal-accent);
+  color: #fff;
+}
+
+.planner-map-controls {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+}
+
+.schematic-map-box svg {
+  transform: scale(var(--route-zoom, 1));
+  transform-origin: center;
+  transition: transform 160ms ease;
+}
+
+.safety-checklist {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.support-request-card form {
+  display: grid;
+  gap: 1rem;
+}

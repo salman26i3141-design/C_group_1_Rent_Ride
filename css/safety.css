@@ -3,16 +3,16 @@
    ========================================================================== */
 
 :root {
-  --color-navy: #0F172A;
-  --color-navy-light: #1E293B;
-  --color-teal: #0D9488;
-  --color-teal-dark: #0F766E;
+  --color-navy: #0d212b;
+  --color-navy-light: #183944;
+  --color-teal: #119B8E;
+  --color-teal-dark: #0d7b71;
   --color-teal-soft: #CCFBF1;
   --color-white: #FFFFFF;
   --color-bg: #F1F5F9;
   --color-border: #CBD5E1;
   --color-border-subtle: #E2E8F0;
-  --color-text: #0F172A;
+  --color-text: #0d212b;
   --color-text-muted: #475569;
   --color-amber: #F59E0B;
 

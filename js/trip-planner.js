@@ -15,6 +15,8 @@
     const form = document.getElementById("tripPlannerForm");
     const pickupInput = document.getElementById("tripPickup");
     const destInput = document.getElementById("tripDestination");
+    const useLocationBtn = document.getElementById("tripUseLocationBtn");
+    const locationStatus = document.getElementById("tripLocationStatus");
     const vehicleSelect = document.getElementById("tripVehicleSelect");
     const distanceInput = document.getElementById("tripDistanceKm");
     const durationInput = document.getElementById("tripDurationDays");
@@ -22,6 +24,7 @@
     const newStopNameEl = document.getElementById("newStopName");
     const newStopDistEl = document.getElementById("newStopDistance");
     const addStopBtn = document.getElementById("addStopBtn");
+    const orderStopsBtn = document.getElementById("orderStopsBtn");
     const stopsListEl = document.getElementById("tripStopsList");
 
     const saveTripBtn = document.getElementById("saveTripBtn");
@@ -39,6 +42,12 @@
     const summaryEstCostEl = document.getElementById("summaryEstCostVal");
     const summaryStopsTimeline = document.getElementById("summaryStopsTimeline");
     const routeSvgEl = document.getElementById("schematicRouteSvg");
+    const routeZoomFrame = document.querySelector(".schematic-map-box");
+    const routeZoomLevel = document.getElementById("routeZoomLevel");
+    const routeZoomIn = document.getElementById("routeZoomIn");
+    const routeZoomOut = document.getElementById("routeZoomOut");
+    const routeZoomReset = document.getElementById("routeZoomReset");
+    let routeZoom = 1;
     const passToCalcBtn = document.getElementById("tripToCalculatorBtn");
 
     let stops = [
@@ -294,6 +303,51 @@
         showStatus(`Added stop "${name}".`, false);
       });
     }
+
+    if (orderStopsBtn) {
+      orderStopsBtn.addEventListener("click", () => {
+        stops.sort((a, b) => Number(a.legKm) - Number(b.legKm));
+        renderStopsList();
+        updateSummary();
+        showStatus("Stops are ordered by the entered leg distances; this is an estimate, not live navigation.", false);
+      });
+    }
+
+    if (useLocationBtn && pickupInput) {
+      useLocationBtn.addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          if (locationStatus) locationStatus.textContent = "Location access is unavailable in this browser.";
+          return;
+        }
+        useLocationBtn.disabled = true;
+        if (locationStatus) locationStatus.textContent = "Requesting location permission…";
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            pickupInput.value = `Current Location (${position.coords.latitude.toFixed(2)}, ${position.coords.longitude.toFixed(2)})`;
+            updateSummary();
+            if (locationStatus) locationStatus.textContent = "Pickup location filled from approximate GPS coordinates.";
+            useLocationBtn.disabled = false;
+          },
+          () => {
+            if (locationStatus) locationStatus.textContent = "Could not access location. Enter your pickup city manually.";
+            useLocationBtn.disabled = false;
+          },
+          { timeout: 5000 }
+        );
+      });
+    }
+
+    function setRouteZoom(value) {
+      routeZoom = Math.min(1.6, Math.max(0.8, value));
+      if (routeZoomFrame) routeZoomFrame.style.setProperty("--route-zoom", String(routeZoom));
+      if (routeZoomLevel) routeZoomLevel.textContent = `${Math.round(routeZoom * 100)}%`;
+      if (routeZoomIn) routeZoomIn.disabled = routeZoom >= 1.6;
+      if (routeZoomOut) routeZoomOut.disabled = routeZoom <= 0.8;
+    }
+
+    if (routeZoomIn) routeZoomIn.addEventListener("click", () => setRouteZoom(routeZoom + 0.2));
+    if (routeZoomOut) routeZoomOut.addEventListener("click", () => setRouteZoom(routeZoom - 0.2));
+    if (routeZoomReset) routeZoomReset.addEventListener("click", () => setRouteZoom(1));
 
     if (stopsListEl) {
       stopsListEl.addEventListener("click", (event) => {

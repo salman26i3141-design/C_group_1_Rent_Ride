@@ -122,4 +122,39 @@
   }
 
   initNavigation();
+
+  document.querySelectorAll("[data-safety-check]").forEach((checkbox) => {
+    checkbox.addEventListener("change", () => {
+      const checks = Array.from(document.querySelectorAll("[data-safety-check]"));
+      const complete = checks.filter((check) => check.checked).length;
+      const progress = document.getElementById("safetyChecklistProgress");
+      if (progress) progress.textContent = `${complete} of ${checks.length} checks complete.`;
+    });
+  });
+
+  const eligibilityForm = document.getElementById("eligibilityForm");
+  if (eligibilityForm) {
+    eligibilityForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const age = Number(document.getElementById("driverAge").value);
+      const licence = document.getElementById("validLicence").value;
+      const coverage = document.getElementById("coverageChoice").value;
+      const result = document.getElementById("eligibilityResult");
+      if (!Number.isInteger(age) || age < 16 || age > 100 || !licence || !coverage) {
+        result.textContent = "Enter a valid age and choose both licence and coverage answers.";
+        return;
+      }
+      if (licence !== "yes") {
+        result.textContent = "A valid driving licence is required. Confirm the accepted licence type with the provider.";
+      } else if (age < 21) {
+        result.textContent = "You may not meet common rental age requirements. Confirm eligibility directly with the provider.";
+      } else if (coverage !== "yes") {
+        result.textContent = "Review the provider's coverage options before booking.";
+      } else {
+        result.textContent = age < 25
+          ? "You may be eligible, but age-related restrictions or fees can apply. Confirm with the provider."
+          : "You appear to meet these preliminary checks. The provider must confirm final eligibility.";
+      }
+    });
+  }
 })();

@@ -321,7 +321,7 @@
           <p><strong>Name:</strong> ${profile.name}</p>
           <p><strong>Email:</strong> ${profile.email}</p>
         </div>
-        <a href="booking.html" class="btn btn-primary">Update Details on Book Page</a>
+        <a href="pages/booking.html" class="btn btn-primary">Update Details on Book Page</a>
       `;
     } else {
       accountModalBody.innerHTML = `
@@ -329,7 +329,7 @@
           <p><strong>Status:</strong> Not registered yet</p>
           <p>Register your name and email on the Booking page to save your rider profile.</p>
         </div>
-        <a href="booking.html" class="btn btn-primary">Go to Register &amp; Book</a>
+        <a href="pages/booking.html" class="btn btn-primary">Go to Register &amp; Book</a>
       `;
     }
   }
@@ -397,12 +397,12 @@
       }
       const selectBtn = event.target.closest("[data-select-car]");
       if (selectBtn) {
-        selectCarAndNavigate(selectBtn.dataset.selectCar, "search.html");
+        selectCarAndNavigate(selectBtn.dataset.selectCar, "pages/fleet.html");
         return;
       }
       const bookBtn = event.target.closest("[data-book-car]");
       if (bookBtn) {
-        selectCarAndNavigate(bookBtn.dataset.bookCar, "booking.html");
+        selectCarAndNavigate(bookBtn.dataset.bookCar, "pages/booking.html");
       }
     });
   }
