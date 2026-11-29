@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="RentRide Fleet Catalogue — Search and filter luxury sedans, SUVs, hatchbacks, and vans.">
+  <title>Fleet Catalogue | RentRide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+  <script src="../js/main.js" defer></script>
+  <script src="../js/fleet.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- Shared Top Navigation Header -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="../index.html" class="brand-logo" aria-label="RentRide Home">
+        <svg class="brand-icon" viewBox="0 0 44 28" width="38" height="24" fill="none" aria-hidden="true">
+          <path d="M5 17.5H3.5C2.67 17.5 2 16.83 2 16V14.2C2 13.5 2.45 12.88 3.12 12.66L6.5 11.5L10.8 6.4C11.55 5.5 12.66 5 13.83 5H27.4C28.75 5 30.02 5.66 30.8 6.76L34.5 12L39.6 13.2C40.99 13.53 42 14.77 42 16.2V17.5C42 18.33 41.33 19 40.5 19H37.5" stroke="#119B8E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 12H31.5" stroke="#119B8E" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M19 5.5V12" stroke="#119B8E" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12.5" cy="19" r="3.2" stroke="#119B8E" stroke-width="2.1"/>
+          <circle cx="33.5" cy="19" r="3.2" stroke="#119B8E" stroke-width="2.1"/>
+          <path d="M15.8 19H30.2" stroke="#119B8E" stroke-width="2.1" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-wordmark">Rent<span class="brand-ride">Ride</span></span>
+      </a>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-link" href="../index.html">
+              <svg class="nav-home-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5"/>
+                <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+              </svg>
+              <span>Home</span>
+            </a>
+          </li>
+          <li><a class="nav-link is-active" href="fleet.html" aria-current="page">Fleet</a></li>
+          <li><a class="nav-link" href="booking.html">Booking</a></li>
+          <li><a class="nav-link" href="addons.html">Add-ons</a></li>
+          <li class="nav-more-item">
+            <button type="button" class="nav-more-btn" id="moreNavBtn" aria-expanded="false" aria-haspopup="true" aria-controls="moreNavMenu">
+              <span>More</span>
+              <svg class="nav-chevron-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </button>
+            <ul class="nav-dropdown-menu" id="moreNavMenu" hidden>
+              <li class="nav-dropdown-label" role="presentation">Tools &amp; Pages</li>
+              <li><a class="nav-dropdown-link" href="trip-planner.html">Trip Planner</a></li>
+              <li><a class="nav-dropdown-link" href="calculator.html">Fare &amp; Fuel Calculator</a></li>
+              <li class="nav-dropdown-divider" role="presentation"></li>
+              <li class="nav-dropdown-label" role="presentation">Explore RentRide</li>
+              <li><a class="nav-dropdown-link" href="locations.html">Pickup Locations</a></li>
+              <li><a class="nav-dropdown-link" href="deals.html">Deals &amp; Offers</a></li>
+              <li><a class="nav-dropdown-link" href="saved-trips.html">Saved Trips</a></li>
+              <li><a class="nav-dropdown-link" href="faq.html">FAQ &amp; Policies</a></li>
+              <li><a class="nav-dropdown-link" href="safety.html">Safety &amp; Inspection</a></li>
+              <li><a class="nav-dropdown-link" href="support.html">Roadside Support</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button type="button" class="icon-btn" id="favDrawerBtn" aria-label="Open Favourite Cars and Saved Rides" aria-controls="favDrawer" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+          </svg>
+          <span class="icon-badge" id="favCountBadge">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="accountModalBtn" aria-label="View Member Account" aria-controls="accountModal" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+            <circle cx="12" cy="7" r="4"/>
+          </svg>
+          <span class="account-dot" id="accountStatusDot" hidden></span>
+        </button>
+
+        <a href="booking.html" class="btn-book-header">Book Now</a>
+
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+          <span class="nav-toggle-bar" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero-banner" aria-labelledby="fleet-heading">
+      <div class="container page-hero-inner">
+        <span class="page-hero-eyebrow">Fleet Catalogue</span>
+        <h1 id="fleet-heading" class="page-hero-title">Explore Our Vehicle Fleet</h1>
+        <p class="page-hero-subtitle">
+          Compare illustrative luxury sedans, SUVs, hatchbacks, and touring vans. Filter by category, price, transmission, seats, and availability.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Fleet filters and vehicle grid">
+      <div class="container">
+        <div id="fleetSearchBanner" class="status-banner is-info" style="margin-bottom:1.25rem;" hidden></div>
+
+        <div class="fleet-layout">
+          <!-- Filter Sidebar -->
+          <aside class="filter-sidebar" aria-label="Vehicle filters">
+            <div class="sidebar-head">
+              <h2>Filters</h2>
+              <button type="button" id="resetFiltersBtn" class="text-link">Reset All</button>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterCategory" class="form-label">Vehicle Category</label>
+              <select id="filterCategory" class="form-control">
+                <option value="all">All Categories</option>
+                <option value="Luxury">Luxury</option>
+                <option value="SUV">SUV</option>
+                <option value="Sedan">Sedan</option>
+                <option value="Hatchback">Hatchback</option>
+                <option value="Van">Van</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterCity" class="form-label">Pickup City</label>
+              <select id="filterCity" class="form-control">
+                <option value="">All Cities</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Peshawar">Peshawar</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterMaxPrice" class="form-label">
+                <span>Max Price Range</span>
+                <span id="filterMaxPriceValue" style="color:var(--teal-accent);">$170/day</span>
+              </label>
+              <input type="range" id="filterMaxPrice" class="price-slider" min="45" max="170" step="5" value="170">
+            </div>
+
+            <div class="filter-group">
+              <label for="filterTransmission" class="form-label">Transmission</label>
+              <select id="filterTransmission" class="form-control">
+                <option value="all">Any Transmission</option>
+                <option value="Automatic">Automatic</option>
+                <option value="Hybrid">Hybrid</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterSeats" class="form-label">Minimum Seats</label>
+              <select id="filterSeats" class="form-control">
+                <option value="all">Any Seats</option>
+                <option value="4">4+ Seats</option>
+                <option value="5">5+ Seats</option>
+                <option value="7">7+ Seats</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterAvailability" class="form-label">Availability</label>
+              <select id="filterAvailability" class="form-control">
+                <option value="all">All Statuses</option>
+                <option value="Available">Available</option>
+                <option value="Limited">Limited</option>
+              </select>
+            </div>
+
+            <button type="button" id="applyFiltersBtn" class="btn btn-primary btn-full">Apply Filters</button>
+          </aside>
+
+          <!-- Fleet Feed -->
+          <div>
+            <div class="fleet-toolbar">
+              <form id="fleetSearchForm" class="fleet-search-form" role="search">
+                <label for="fleetSearchInput" class="visually-hidden">Search vehicles</label>
+                <input type="search" id="fleetSearchInput" class="form-control" placeholder="Search by model, category, or city...">
+                <button type="submit" class="btn btn-primary">Search</button>
+              </form>
+
+              <div class="fleet-sort-wrap">
+                <label for="fleetSortSelect" class="form-label" style="white-space:nowrap;">Sort by</label>
+                <select id="fleetSortSelect" class="form-control">
+                  <option value="featured">Featured</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="fleet-results-meta">
+              <p id="fleetResultsCount" style="margin:0;font-weight:600;color:var(--text-secondary);" aria-live="polite"></p>
+              <span style="font-size:0.84rem;color:var(--text-muted);">Illustrative catalogue entries &amp; rates</span>
+            </div>
+
+            <div id="fleetVehicleGrid" class="vehicle-grid vehicle-grid-2"></div>
+
+            <div id="fleetEmptyState" class="empty-state-card" hidden>
+              <h2 style="margin:0 0 0.5rem;">No Matching Vehicles Found</h2>
+              <p style="margin:0 0 1rem;color:var(--text-secondary);">Try broadening your price slider, city, or seat requirements.</p>
+              <button type="button" id="emptyResetBtn" class="btn btn-primary">Reset All Filters</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Dark Navy Footer -->
+  <footer class="site-footer" id="support">
+    <div class="container footer-columns">
+      <div class="footer-col footer-col-brand">
+        <h2 class="footer-brand-heading">BOOK SMARTER &ndash; TRAVEL BETTER</h2>
+        <p class="footer-brand-copy">
+          Transparent car rental policies, flexible bookings, and 24/7 roadside assistance.
+        </p>
+        <p class="footer-copyright">
+          &copy; <span id="currentYear">2026</span> RentRide. All rights reserved.
+        </p>
+      </div>
+
+      <div class="footer-col footer-col-links">
+        <h3 class="footer-col-heading">QUICK LINKS</h3>
+        <ul class="footer-links">
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="booking.html">Booking</a></li>
+          <li><a href="account.html">Account</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-col-links">
+        <h3 class="footer-col-heading">RESOURCES</h3>
+        <ul class="footer-links">
+          <li><a href="support.html">Support</a></li>
+          <li><a href="safety.html#privacy">Privacy Policy</a></li>
+          <li><a href="safety.html#terms">Terms of Service</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Backdrop -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+
+  <!-- Quick-View Gallery Modal -->
+  <div class="quickview-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle" hidden>
+    <div class="account-modal-head">
+      <h2 id="quickViewTitle" class="drawer-title">Vehicle Quick View</h2>
+      <button type="button" class="drawer-close" id="closeQuickView" aria-label="Close Quick View">&times;</button>
+    </div>
+    <div id="quickViewBody" class="account-modal-body"></div>
+  </div>
+
+  <!-- Shared Favourites Drawer -->
+  <aside class="fav-drawer" id="favDrawer" role="dialog" aria-modal="true" aria-labelledby="favDrawerTitle" hidden>
+    <div class="drawer-header">
+      <h2 id="favDrawerTitle" class="drawer-title">Favourite Cars &amp; Saved Rides</h2>
+      <button type="button" class="drawer-close" id="closeFavDrawer" aria-label="Close Favourites drawer">&times;</button>
+    </div>
+    <div class="drawer-body">
+      <section class="drawer-section">
+        <div class="drawer-section-head">
+          <h3>Favourite Cars</h3>
+          <button type="button" class="text-btn" id="clearFavCarsBtn">Clear</button>
+        </div>
+        <div id="favCarsList" class="fav-list"></div>
+      </section>
+      <section class="drawer-section">
+        <div class="drawer-section-head">
+          <h3>Saved Rides</h3>
+          <button type="button" class="text-btn" id="clearFavRidesBtn">Clear</button>
+        </div>
+        <div id="favRidesList" class="fav-list"></div>
+      </section>
+    </div>
+  </aside>
+
+  <!-- Shared Account Modal -->
+  <div class="account-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
+    <div class="account-modal-head">
+      <h2 id="accountModalTitle" class="drawer-title">Account Profile</h2>
+      <button type="button" class="drawer-close" id="closeAccountModal" aria-label="Close Account profile">&times;</button>
+    </div>
+    <div id="accountModalBody" class="account-modal-body"></div>
+  </div>
+</body>
+</html>

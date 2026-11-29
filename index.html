@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="RentRide — Browse Luxury, SUV, and Sedan vehicles, plan trips, locate hubs, and estimate fares.">
-  <title>RentRide | Home — Car Categories &amp; Fleet</title>
+  <meta name="description" content="RentRide — Discover premium vehicles, flexible bookings, and a smarter way to travel.">
+  <title>RentRide | Home — Book Smarter. Travel Better.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="home.css">
-  <script src="home.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/home.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -19,12 +21,12 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-logo" aria-label="RentRide Home">
         <svg class="brand-icon" viewBox="0 0 44 28" width="38" height="24" fill="none" aria-hidden="true">
-          <path d="M5 17.5H3.5C2.67 17.5 2 16.83 2 16V14.2C2 13.5 2.45 12.88 3.12 12.66L6.5 11.5L10.8 6.4C11.55 5.5 12.66 5 13.83 5H27.4C28.75 5 30.02 5.66 30.8 6.76L34.5 12L39.6 13.2C40.99 13.53 42 14.77 42 16.2V17.5C42 18.33 41.33 19 40.5 19H37.5" stroke="#149688" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M10.5 12H31.5" stroke="#149688" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M19 5.5V12" stroke="#149688" stroke-width="1.8" stroke-linecap="round"/>
-          <circle cx="12.5" cy="19" r="3.2" stroke="#149688" stroke-width="2.1"/>
-          <circle cx="33.5" cy="19" r="3.2" stroke="#149688" stroke-width="2.1"/>
-          <path d="M15.8 19H30.2" stroke="#149688" stroke-width="2.1" stroke-linecap="round"/>
+          <path d="M5 17.5H3.5C2.67 17.5 2 16.83 2 16V14.2C2 13.5 2.45 12.88 3.12 12.66L6.5 11.5L10.8 6.4C11.55 5.5 12.66 5 13.83 5H27.4C28.75 5 30.02 5.66 30.8 6.76L34.5 12L39.6 13.2C40.99 13.53 42 14.77 42 16.2V17.5C42 18.33 41.33 19 40.5 19H37.5" stroke="#119B8E" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M10.5 12H31.5" stroke="#119B8E" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M19 5.5V12" stroke="#119B8E" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="12.5" cy="19" r="3.2" stroke="#119B8E" stroke-width="2.1"/>
+          <circle cx="33.5" cy="19" r="3.2" stroke="#119B8E" stroke-width="2.1"/>
+          <path d="M15.8 19H30.2" stroke="#119B8E" stroke-width="2.1" stroke-linecap="round"/>
         </svg>
         <span class="brand-wordmark">Rent<span class="brand-ride">Ride</span></span>
       </a>
@@ -40,58 +42,42 @@
               <span>Home</span>
             </a>
           </li>
-          <li><a class="nav-link" href="search.html">Fleet</a></li>
-          <li><a class="nav-link" href="book.html">Booking</a></li>
-          <li><a class="nav-link" href="#trip-planner">Add-ons</a></li>
+          <li><a class="nav-link" href="pages/fleet.html">Fleet</a></li>
+          <li><a class="nav-link" href="pages/booking.html">Booking</a></li>
+          <li><a class="nav-link" href="pages/addons.html">Add-ons</a></li>
           <li class="nav-more-item">
-            <button
-              type="button"
-              class="nav-more-btn"
-              id="moreNavBtn"
-              aria-expanded="false"
-              aria-haspopup="true"
-              aria-controls="moreNavMenu"
-            >
+            <button type="button" class="nav-more-btn" id="moreNavBtn" aria-expanded="false" aria-haspopup="true" aria-controls="moreNavMenu">
               <span>More</span>
               <svg class="nav-chevron-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="6 9 12 15 18 9"/>
               </svg>
             </button>
             <ul class="nav-dropdown-menu" id="moreNavMenu" hidden>
-              <li><a class="nav-dropdown-link" href="pages/triplocator.html">Trip Locator</a></li>
-              <li><a class="nav-dropdown-link" href="pages/calculator.html">Fare &amp; Fuel Estimator</a></li>
-              <li><a class="nav-dropdown-link" href="pages/search.html">Fleet Search &amp; Filters</a></li>
-              <li><a class="nav-dropdown-link" href="#categories">Browse Categories</a></li>
-              <li><a class="nav-dropdown-link" href="#locations">Pickup Locations</a></li>
-              <li><a class="nav-dropdown-link" href="#support">24/7 Support</a></li>
+              <li class="nav-dropdown-label" role="presentation">Tools &amp; Pages</li>
+              <li><a class="nav-dropdown-link" href="pages/trip-planner.html">Trip Planner</a></li>
+              <li><a class="nav-dropdown-link" href="pages/calculator.html">Fare &amp; Fuel Calculator</a></li>
+              <li class="nav-dropdown-divider" role="presentation"></li>
+              <li class="nav-dropdown-label" role="presentation">Explore RentRide</li>
+              <li><a class="nav-dropdown-link" href="pages/locations.html">Pickup Locations</a></li>
+              <li><a class="nav-dropdown-link" href="pages/deals.html">Deals &amp; Offers</a></li>
+              <li><a class="nav-dropdown-link" href="pages/saved-trips.html">Saved Trips</a></li>
+              <li><a class="nav-dropdown-link" href="pages/faq.html">FAQ &amp; Policies</a></li>
+              <li><a class="nav-dropdown-link" href="pages/safety.html">Safety &amp; Inspection</a></li>
+              <li><a class="nav-dropdown-link" href="pages/support.html">Roadside Support</a></li>
             </ul>
           </li>
         </ul>
       </nav>
 
       <div class="header-controls">
-        <button
-          type="button"
-          class="icon-btn"
-          id="favDrawerBtn"
-          aria-label="Open Favourite Rides and Favourite Cars"
-          aria-controls="favDrawer"
-          aria-expanded="false"
-        >
+        <button type="button" class="icon-btn" id="favDrawerBtn" aria-label="Open Favourite Cars and Saved Rides" aria-controls="favDrawer" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
           </svg>
           <span class="icon-badge" id="favCountBadge">0</span>
         </button>
 
-        <button
-          type="button"
-          class="icon-btn"
-          id="accountModalBtn"
-          aria-label="View registered account profile"
-          aria-controls="accountModal"
-          aria-expanded="false"
-        >
+        <button type="button" class="icon-btn" id="accountModalBtn" aria-label="View Member Account" aria-controls="accountModal" aria-expanded="false">
           <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
             <circle cx="12" cy="7" r="4"/>
@@ -99,16 +85,9 @@
           <span class="account-dot" id="accountStatusDot" hidden></span>
         </button>
 
-        <a href="book.html" class="btn-book-header">Book Now</a>
+        <a href="pages/booking.html" class="btn-book-header">Book Now</a>
 
-        <button
-          type="button"
-          class="nav-toggle"
-          id="navToggle"
-          aria-expanded="false"
-          aria-controls="primaryNav"
-          aria-label="Toggle navigation menu"
-        >
+        <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="primaryNav" aria-label="Toggle navigation menu">
           <span class="nav-toggle-bar" aria-hidden="true"></span>
           <span class="nav-toggle-bar" aria-hidden="true"></span>
           <span class="nav-toggle-bar" aria-hidden="true"></span>
@@ -122,115 +101,212 @@
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="container hero-grid">
         <div class="hero-copy">
+          <span class="section-eyebrow">Premium Car Rental Experience</span>
           <h1 id="hero-heading" class="hero-title">
-            Welcome to a reals sewend your car home
+            BOOK SMARTER.<br>TRAVEL BETTER.
           </h1>
+          <p class="hero-lead">
+            Discover premium vehicles, flexible bookings and a smarter way to travel with RentRide.
+          </p>
           <div class="hero-actions">
-            <a href="#categories" class="btn btn-primary">Learn More</a>
+            <a href="#why-heading" class="btn btn-primary btn-lg">Learn More</a>
+            <a href="pages/fleet.html" class="btn btn-outline btn-lg">Explore Fleet</a>
           </div>
         </div>
 
         <div class="hero-media">
-          <img
-            src="hero-car.jpg"
-            alt="Sleek dark navy modern sedan car"
-            class="hero-car-image"
-          >
+          <img src="assets/images/hero-bmw-luxury-sedan.jpg" alt="Dark luxury modern sedan in a clean studio setting" class="hero-car-image">
         </div>
       </div>
     </section>
 
-    <!-- Car Categories & Cars Showcase (Step 1) -->
-    <section class="section-block" id="categories" aria-labelledby="categories-heading">
+    <!-- Car Search & Booking Section -->
+    <section class="home-search-wrap" aria-label="Search available rental cars">
+      <div class="container">
+        <form id="homeSearchForm" class="home-search-card" novalidate>
+          <div class="home-search-grid">
+            <div class="form-field">
+              <label for="homePickupCity" class="form-label">Pickup City</label>
+              <select id="homePickupCity" name="pickupCity" class="form-control" required>
+                <option value="">Select pickup city</option>
+                <option value="Islamabad">Islamabad</option>
+                <option value="Lahore">Lahore</option>
+                <option value="Karachi">Karachi</option>
+                <option value="Rawalpindi">Rawalpindi</option>
+                <option value="Peshawar">Peshawar</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="homePickupDate" class="form-label">Pickup Date</label>
+              <input type="date" id="homePickupDate" name="pickupDate" class="form-control" required>
+            </div>
+
+            <div class="form-field">
+              <label for="homeReturnDate" class="form-label">Return Date</label>
+              <input type="date" id="homeReturnDate" name="returnDate" class="form-control" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg">Search Cars</button>
+          </div>
+          <p id="homeSearchError" class="field-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Featured Vehicles -->
+    <section class="section-block" aria-labelledby="featured-heading">
       <div class="container">
         <div class="section-header-row">
           <div>
-            <span class="section-eyebrow">Step 1 &bull; Browse Fleet</span>
-            <h2 id="categories-heading" class="section-title">Car Categories</h2>
-            <p class="section-subtitle">
-              Choose from Luxury, SUV, or Sedan models. Save favourites or select a car to search dates and book.
-            </p>
+            <span class="section-eyebrow">Top Selections</span>
+            <h2 id="featured-heading" class="section-title">Featured Vehicles</h2>
+            <p class="section-subtitle">Click any vehicle to inspect specifications, gallery photos, and pricing options.</p>
           </div>
-
-          <div class="filter-pills" role="group" aria-label="Filter showcase by category">
-            <button type="button" class="filter-pill is-active" data-category="all" aria-pressed="true">All Categories</button>
-            <button type="button" class="filter-pill" data-category="Luxury" aria-pressed="false">Luxury</button>
-            <button type="button" class="filter-pill" data-category="SUV" aria-pressed="false">SUV</button>
-            <button type="button" class="filter-pill" data-category="Sedan" aria-pressed="false">Sedan</button>
-            <button type="button" class="filter-pill" data-category="Hatchback" aria-pressed="false">Hatchback</button>
-          </div>
+          <a href="pages/fleet.html" class="btn btn-outline-teal">View Full Fleet &rarr;</a>
         </div>
-
-        <div id="categoriesContainer" class="categories-stack"></div>
+        <div id="featuredVehiclesGrid" class="vehicle-grid"></div>
       </div>
     </section>
 
-    <!-- Travel Tools: Trip Planner, Locations, Estimator -->
-    <section class="section-block section-alt" aria-labelledby="tools-heading">
+    <!-- Vehicle Categories Showcase -->
+    <section class="section-block section-white" id="categories" aria-labelledby="categories-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Browse By Style</span>
+            <h2 id="categories-heading" class="section-title">Vehicle Categories</h2>
+            <p class="section-subtitle">Filter Luxury, SUV, Sedan, and Hatchback models across major hubs.</p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Filter showcase by category">
+            <button type="button" class="filter-pill is-active" data-home-cat="all" aria-pressed="true">All</button>
+            <button type="button" class="filter-pill" data-home-cat="Luxury" aria-pressed="false">Luxury</button>
+            <button type="button" class="filter-pill" data-home-cat="SUV" aria-pressed="false">SUV</button>
+            <button type="button" class="filter-pill" data-home-cat="Sedan" aria-pressed="false">Sedan</button>
+            <button type="button" class="filter-pill" data-home-cat="Hatchback" aria-pressed="false">Hatchback</button>
+          </div>
+        </div>
+        <div id="categoryShowcaseGrid" class="vehicle-grid"></div>
+      </div>
+    </section>
+
+    <!-- Why Choose RentRide -->
+    <section class="section-block" aria-labelledby="why-heading">
       <div class="container">
         <div class="section-heading-center">
-          <span class="section-eyebrow">Plan Your Journey</span>
-          <h2 id="tools-heading" class="section-title">Trip Planner, Locations &amp; Estimator</h2>
-          <p class="section-subtitle">
-            Pick a hub, review popular routes, or calculate estimated trip rental and fuel costs before booking.
-          </p>
+          <span class="section-eyebrow">Our Advantage</span>
+          <h2 id="why-heading" class="section-title">Why Choose RentRide?</h2>
+          <p class="section-subtitle">Designed for clarity from initial search and fuel budgeting to final booking.</p>
         </div>
 
-        <div class="tools-grid">
-          <article class="tool-card" id="trip-planner">
-            <div class="tool-icon" aria-hidden="true">01</div>
-            <h3 class="tool-title">Trip Planner</h3>
-            <p class="tool-desc">
-              Map inter-city drives and choose the best vehicle class for city streets, motorways, or northern highways.
-            </p>
-            <ul class="tool-list">
-              <li>Islamabad &rarr; Murree / Naran scenic routes</li>
-              <li>Lahore &rarr; Islamabad M-2 Motorway guide</li>
-              <li>Karachi Coastal &amp; Clifton Executive transfers</li>
-            </ul>
-            <a href="pages/triplocator.html" class="tool-link">Open Road Trip Planner &rarr;</a>
+        <div class="grid-3">
+          <article class="card">
+            <div class="feature-icon-box" aria-hidden="true">01</div>
+            <h3 style="margin:0 0 0.4rem;">Transparent Pricing</h3>
+            <p style="margin:0;color:var(--text-secondary);">Compare daily, weekend, and weekly rates upfront and calculate fuel budgets before booking.</p>
           </article>
+          <article class="card">
+            <div class="feature-icon-box" aria-hidden="true">02</div>
+            <h3 style="margin:0 0 0.4rem;">Smart Planning Tools</h3>
+            <p style="margin:0;color:var(--text-secondary);">Map multi-stop road trips and estimate fuel consumption across Sedan, SUV, Van, and Luxury classes.</p>
+          </article>
+          <article class="card">
+            <div class="feature-icon-box" aria-hidden="true">03</div>
+            <h3 style="margin:0 0 0.4rem;">Flexible Hub Coverage</h3>
+            <p style="margin:0;color:var(--text-secondary);">Browse pickup availability across Islamabad, Lahore, Karachi, Rawalpindi, and Peshawar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-          <article class="tool-card" id="locations">
-            <div class="tool-icon" aria-hidden="true">02</div>
-            <h3 class="tool-title">Locations</h3>
-            <p class="tool-desc">
-              Select a pickup hub below to prefill your search on the Search page.
-            </p>
-            <div class="hub-buttons" role="group" aria-label="Quick select pickup hub">
-              <button type="button" class="hub-chip" data-hub="Islamabad">Islamabad</button>
-              <button type="button" class="hub-chip" data-hub="Lahore">Lahore</button>
-              <button type="button" class="hub-chip" data-hub="Karachi">Karachi</button>
-              <button type="button" class="hub-chip" data-hub="Rawalpindi">Rawalpindi</button>
-              <button type="button" class="hub-chip" data-hub="Peshawar">Peshawar</button>
-            </div>
-            <p id="hubSelectedStatus" class="hub-status" aria-live="polite"></p>
-            <a href="search.html" class="tool-link">Go to Search Page &rarr;</a>
-          </article>
+    <!-- How It Works -->
+    <section class="section-block section-white" aria-labelledby="how-heading">
+      <div class="container">
+        <div class="section-heading-center">
+          <span class="section-eyebrow">Simple 3-Step Flow</span>
+          <h2 id="how-heading" class="section-title">How It Works</h2>
+          <p class="section-subtitle">Go from route planning to reservation in three clear steps.</p>
+        </div>
 
-          <article class="tool-card" id="estimator">
-            <div class="tool-icon" aria-hidden="true">03</div>
-            <h3 class="tool-title">Estimator</h3>
-            <p class="tool-desc">
-              Estimate your total trip budget based on rental duration, distance, and selected vehicle rate.
-            </p>
-            <form id="fareEstimatorForm" class="mini-estimator" novalidate>
-              <div class="estimator-row">
-                <div class="form-field">
-                  <label for="estDays" class="form-label-sm">Days</label>
-                  <input type="number" id="estDays" class="form-control form-control-sm" min="1" max="60" value="3">
-                </div>
-                <div class="form-field">
-                  <label for="estDistance" class="form-label-sm">Distance (km)</label>
-                  <input type="number" id="estDistance" class="form-control form-control-sm" min="10" max="5000" value="240">
-                </div>
-              </div>
-              <div class="estimator-result" id="estimatorResult" aria-live="polite">
-                Estimated Total: <strong>$194</strong>
-              </div>
-              <a href="pages/calculator.html" class="tool-link">Open Full Cost Estimator &rarr;</a>
-            </form>
+        <div class="grid-3">
+          <article class="card">
+            <div class="step-badge" aria-hidden="true">1</div>
+            <h3 style="margin:0 0 0.4rem;">Search &amp; Filter</h3>
+            <p style="margin:0 0 0.9rem;color:var(--text-secondary);">Choose your pickup city and dates, then filter vehicles by category, price, seats, and transmission.</p>
+            <a href="pages/fleet.html" class="text-link">Browse Fleet &rarr;</a>
           </article>
+          <article class="card">
+            <div class="step-badge" aria-hidden="true">2</div>
+            <h3 style="margin:0 0 0.4rem;">Plan &amp; Estimate</h3>
+            <p style="margin:0 0 0.9rem;color:var(--text-secondary);">Inspect vehicle details, add road-trip stops, and compute estimated rental and fuel costs.</p>
+            <a href="pages/calculator.html" class="text-link">Open Calculator &rarr;</a>
+          </article>
+          <article class="card">
+            <div class="step-badge" aria-hidden="true">3</div>
+            <h3 style="margin:0 0 0.4rem;">Reserve &amp; Drive</h3>
+            <p style="margin:0 0 0.9rem;color:var(--text-secondary);">Continue to Booking and Add-ons with your selected vehicle details carried over automatically.</p>
+            <a href="pages/booking.html" class="text-link">Go to Booking &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Special Offers Preview -->
+    <section class="section-block" aria-labelledby="offers-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Perks &amp; Savings</span>
+            <h2 id="offers-heading" class="section-title">Special Offers Preview</h2>
+            <p class="section-subtitle">Illustrative offers and planning tools to lower your trip costs.</p>
+          </div>
+          <a href="pages/deals.html" class="btn btn-outline-teal">View All Deals &rarr;</a>
+        </div>
+
+        <div class="grid-2">
+          <article class="offer-card">
+            <span class="promo-pill">Student &amp; Weekly Perks</span>
+            <h3>Save on Multi-Day Bookings</h3>
+            <p>Combine weekly rental rate previews with student discounts and seasonal promo codes on the Deals page.</p>
+            <a href="pages/deals.html" class="btn btn-primary btn-sm">Explore Deals</a>
+          </article>
+          <article class="offer-card">
+            <span class="promo-pill">Trip Budget Tool</span>
+            <h3>Estimate Fuel + Rental Together</h3>
+            <p>Preview total trip spending using your distance, vehicle mileage (km/l), and daily rate before reserving.</p>
+            <a href="pages/calculator.html" class="btn btn-light btn-sm">Calculate Trip Cost</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customer Reviews Preview -->
+    <section class="section-block section-white" aria-labelledby="reviews-preview-heading">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <span class="section-eyebrow">Community Feedback (Sample Entries)</span>
+            <h2 id="reviews-preview-heading" class="section-title">Customer Reviews Preview</h2>
+            <p class="section-subtitle">Illustrative community feedback from RentRide travellers.</p>
+          </div>
+        </div>
+
+        <div id="homeReviewsPreview" class="grid-3"></div>
+      </div>
+    </section>
+
+    <!-- Call-to-Action Section -->
+    <section class="section-block" aria-labelledby="cta-heading">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 id="cta-heading">Ready to Plan Your Next Journey?</h2>
+            <p>Explore the full fleet, map your road trip, or estimate your rental and fuel expenses.</p>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+            <a href="pages/fleet.html" class="btn btn-primary btn-lg">Browse Fleet</a>
+            <a href="pages/trip-planner.html" class="btn btn-light btn-lg">Plan a Trip</a>
+          </div>
         </div>
       </div>
     </section>
@@ -253,19 +329,17 @@
         <h3 class="footer-col-heading">QUICK LINKS</h3>
         <ul class="footer-links">
           <li><a href="index.html">Home</a></li>
-          <li><a href="book.html">Booking</a></li>
-          <li><a href="book.html#register-card-title">Account</a></li>
-          <li><a href="#trip-planner">Help</a></li>
+          <li><a href="pages/booking.html">Booking</a></li>
+          <li><a href="pages/account.html">Account</a></li>
         </ul>
       </div>
 
       <div class="footer-col footer-col-links">
         <h3 class="footer-col-heading">RESOURCES</h3>
         <ul class="footer-links">
-          <li><a href="#support">Support</a></li>
-          <li><a href="mailto:support@rentride.example">Contact us</a></li>
-          <li><a href="#support">Privacy Policy</a></li>
-          <li><a href="#support">Terms of service</a></li>
+          <li><a href="pages/support.html">Support</a></li>
+          <li><a href="pages/safety.html#privacy">Privacy Policy</a></li>
+          <li><a href="pages/safety.html#terms">Terms of Service</a></li>
         </ul>
       </div>
     </div>
@@ -274,20 +348,12 @@
   <!-- Backdrop -->
   <div class="modal-backdrop" id="modalBackdrop" hidden></div>
 
-  <!-- Favourites Drawer -->
-  <aside
-    class="fav-drawer"
-    id="favDrawer"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="favDrawerTitle"
-    hidden
-  >
+  <!-- Shared Favourites Drawer -->
+  <aside class="fav-drawer" id="favDrawer" role="dialog" aria-modal="true" aria-labelledby="favDrawerTitle" hidden>
     <div class="drawer-header">
-      <h2 id="favDrawerTitle" class="drawer-title">Favourite Rides &amp; Favourite Cars</h2>
+      <h2 id="favDrawerTitle" class="drawer-title">Favourite Cars &amp; Saved Rides</h2>
       <button type="button" class="drawer-close" id="closeFavDrawer" aria-label="Close Favourites drawer">&times;</button>
     </div>
-
     <div class="drawer-body">
       <section class="drawer-section">
         <div class="drawer-section-head">
@@ -296,10 +362,9 @@
         </div>
         <div id="favCarsList" class="fav-list"></div>
       </section>
-
       <section class="drawer-section">
         <div class="drawer-section-head">
-          <h3>Favourite Rides</h3>
+          <h3>Saved Rides</h3>
           <button type="button" class="text-btn" id="clearFavRidesBtn">Clear</button>
         </div>
         <div id="favRidesList" class="fav-list"></div>
@@ -307,15 +372,8 @@
     </div>
   </aside>
 
-  <!-- User Account Profile Modal -->
-  <div
-    class="account-modal"
-    id="accountModal"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="accountModalTitle"
-    hidden
-  >
+  <!-- Shared Account Modal -->
+  <div class="account-modal" id="accountModal" role="dialog" aria-modal="true" aria-labelledby="accountModalTitle" hidden>
     <div class="account-modal-head">
       <h2 id="accountModalTitle" class="drawer-title">Account Profile</h2>
       <button type="button" class="drawer-close" id="closeAccountModal" aria-label="Close Account profile">&times;</button>
