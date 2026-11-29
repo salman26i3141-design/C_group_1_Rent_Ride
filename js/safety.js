@@ -521,73 +521,83 @@
    * Bind search, topic filters, save, and reset events.
    */
   function initEvents() {
-    elements.searchInput.addEventListener("input", function (event) {
-      state.searchQuery = event.target.value;
-      elements.searchClearBtn.hidden = state.searchQuery.length === 0;
-      renderChecklist();
-    });
-
-    elements.searchClearBtn.addEventListener("click", function () {
-      state.searchQuery = "";
-      elements.searchInput.value = "";
-      elements.searchClearBtn.hidden = true;
-      renderChecklist();
-      elements.searchInput.focus();
-    });
-
-    elements.filterButtons.forEach(function (button) {
-      button.addEventListener("click", function () {
-        setTopicFilter(button.dataset.topic);
+    // Safely attach event listeners only if elements exist
+    if (elements.searchInput) {
+      elements.searchInput.addEventListener("input", function (event) {
+        state.searchQuery = event.target.value;
+        if (elements.searchClearBtn) {
+          elements.searchClearBtn.hidden = state.searchQuery.length === 0;
+        }
+        renderChecklist();
       });
-    });
-
-    elements.resetFiltersBtn.addEventListener("click", function () {
-      state.searchQuery = "";
-      elements.searchInput.value = "";
-      elements.searchClearBtn.hidden = true;
-      setTopicFilter("All Checks");
-      elements.searchInput.focus();
-    });
-
-    elements.saveProgressBtn.addEventListener("click", function () {
-      const saved = persistChecklist();
-      const total = SAFETY_CHECKLIST.length;
-      const count = state.checkedIds.size;
-      if (saved) {
+    }
+    if (elements.searchClearBtn && elements.searchInput) {
+      elements.searchClearBtn.addEventListener("click", function () {
+        state.searchQuery = "";
+        elements.searchInput.value = "";
+        elements.searchClearBtn.hidden = true;
+        renderChecklist();
+        elements.searchInput.focus();
+      });
+    }
+    if (elements.filterButtons && elements.filterButtons.length) {
+      elements.filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+          setTopicFilter(button.dataset.topic);
+        });
+      });
+    }
+    if (elements.resetFiltersBtn) {
+      elements.resetFiltersBtn.addEventListener("click", function () {
+        state.searchQuery = "";
+        if (elements.searchInput) elements.searchInput.value = "";
+        if (elements.searchClearBtn) elements.searchClearBtn.hidden = true;
+        setTopicFilter("All Checks");
+        if (elements.searchInput) elements.searchInput.focus();
+      });
+    }
+    if (elements.saveProgressBtn) {
+      elements.saveProgressBtn.addEventListener("click", function () {
+        const saved = persistChecklist();
+        const total = SAFETY_CHECKLIST.length;
+        const count = state.checkedIds.size;
+        if (saved) {
+          showToast(
+            "Progress saved: " +
+              count +
+              " of " +
+              total +
+              " safety checks stored on this device.",
+            false
+          );
+        } else {
+          showToast(
+            "Inspection status updated (" +
+              count +
+              " of " +
+              total +
+              " checks). Browser storage is restricted in this session.",
+            true
+          );
+        }
+      });
+    }
+    if (elements.resetChecklistBtn) {
+      elements.resetChecklistBtn.addEventListener("click", function () {
+        state.checkedIds.clear();
+        try {
+          window.localStorage.removeItem(STORAGE_KEY);
+        } catch (error) {
+          // Ignore storage errors in restricted contexts.
+        }
+        updateProgressUI();
+        renderChecklist();
         showToast(
-          "Progress saved: " +
-            count +
-            " of " +
-            total +
-            " safety checks stored on this device.",
-          false
-        );
-      } else {
-        showToast(
-          "Inspection status updated (" +
-            count +
-            " of " +
-            total +
-            " checks). Browser storage is restricted in this session.",
+          "Checklist reset. All 12 pre-trip safety checks are now unchecked.",
           true
         );
-      }
-    });
-
-    elements.resetChecklistBtn.addEventListener("click", function () {
-      state.checkedIds.clear();
-      try {
-        window.localStorage.removeItem(STORAGE_KEY);
-      } catch (error) {
-        // Ignore storage errors in restricted contexts.
-      }
-      updateProgressUI();
-      renderChecklist();
-      showToast(
-        "Checklist reset. All 12 pre-trip safety checks are now unchecked.",
-        true
-      );
-    });
+      });
+    }
   }
 
   function init() {
